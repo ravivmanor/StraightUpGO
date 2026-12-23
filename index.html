@@ -1,207 +1,747 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UprightGO Web Bluetooth Connect (Standalone)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="UprightGO">
+  <title>UprightGO Posture Companion</title>
+  <link id="faviconLink" rel="icon" type="image/png">
+  <link id="appleIconLink" rel="apple-touch-icon">
+  <link id="manifestLink" rel="manifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --bg: #f6f8fb;
+      --bg-mesh:
+        radial-gradient(at 10% 0%, rgba(14, 165, 233, 0.10) 0px, transparent 48%),
+        radial-gradient(at 92% 4%, rgba(16, 185, 129, 0.11) 0px, transparent 50%),
+        radial-gradient(at 50% 98%, rgba(99, 102, 241, 0.07) 0px, transparent 55%);
+      --card: rgba(255, 255, 255, 0.90);
+      --card-solid: #ffffff;
+      --card-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Live Posture Accents */
+      --good: #10b981;
+      --good-deep: #047857;
+      --good-bg: #ecfdf5;
+      --good-border: #a7f3d0;
+      --good-glow: rgba(16, 185, 129, 0.22);
+
+      --warn: #f59e0b;
+      --warn-deep: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-glow: rgba(245, 158, 11, 0.22);
+
+      --bad: #f43f5e;
+      --bad-deep: #be123c;
+      --bad-bg: #fff1f2;
+      --bad-border: #fecdd3;
+      --bad-glow: rgba(244, 63, 94, 0.24);
+
+      --accent: #0ea5e9;
+      --accent-deep: #0284c7;
+      --accent-bg: #f0f9ff;
+      --accent-border: #bae6fd;
+
+      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
+      --shadow-card: 0 14px 34px -8px rgba(15, 23, 42, 0.07), 0 4px 14px -3px rgba(15, 23, 42, 0.03);
+      --shadow-nav: 0 10px 30px -5px rgba(15, 23, 42, 0.10), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
       margin: 0;
-      padding: 24px;
-      background: #f5f7fa;
-      color: #1f2937;
+      padding: 0.65rem 0.95rem calc(4.8rem + env(safe-area-inset-bottom));
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
     }
-    .card {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      padding: 24px;
+
+    body.no-scroll-view {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .app-shell {
       width: 100%;
-      max-width: 480px;
-    }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 1.35rem;
-      color: #111827;
-    }
-    p.subtitle {
-      margin: 0 0 20px 0;
-      font-size: 0.9rem;
-      color: #6b7280;
-    }
-    .btn-row {
+      max-width: 470px;
       display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    body.no-scroll-view .app-shell {
+      height: 100%;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.05rem 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -3px rgba(14, 165, 233, 0.35);
+    }
+
+    h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-shrink: 0;
+    }
+
+    /* Battery Pill */
+    .battery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.28rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--card-solid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+    .battery-pill.hidden { display: none; }
+    .battery-pill.high {
+      background: var(--good-bg);
+      color: var(--good-deep);
+      border-color: var(--good-border);
+    }
+    .battery-pill.medium {
+      background: var(--warn-bg);
+      color: var(--warn-deep);
+      border-color: var(--warn-border);
+    }
+    .battery-pill.low {
+      background: var(--bad-bg);
+      color: var(--bad-deep);
+      border-color: var(--bad-border);
+    }
+
+    /* Connection Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--card-solid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      transition: all 0.25s ease;
+    }
+    .status-pill.connected {
+      background: var(--good-bg);
+      color: var(--good-deep);
+      border-color: var(--good-border);
+    }
+    .status-pill.connected .status-dot {
+      background: var(--good);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    .status-pill.reconnecting {
+      background: var(--warn-bg);
+      color: var(--warn-deep);
+      border-color: var(--warn-border);
+    }
+    .status-pill.reconnecting .status-dot {
+      background: var(--warn);
+    }
+    .status-pill.demo {
+      background: var(--accent-bg);
+      color: var(--accent-deep);
+      border-color: var(--accent-border);
+    }
+    .status-pill.demo .status-dot {
+      background: var(--accent);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+    #tabTraining.active {
+      flex: 1;
+      min-height: 0;
+      justify-content: space-between;
+      gap: 0.48rem;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Frosted Light Cards */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 22px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid var(--border);
+    }
+    #tabTraining .card {
+      padding: 0.68rem 0.85rem;
+      border-radius: 19px;
+    }
+
+    /* Primary Action Pill Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      flex-shrink: 0;
     }
     button {
-      flex: 1;
-      padding: 12px 16px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0.85rem;
       border: none;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
     }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    #connectBtn {
-      background: #2563eb;
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
       color: #ffffff;
+      box-shadow: 0 6px 16px -3px rgba(14, 165, 233, 0.38);
     }
-    #connectBtn:hover:not(:disabled) {
-      background: #1d4ed8;
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 8px 20px -3px rgba(14, 165, 233, 0.48);
     }
-    #disconnectBtn {
-      background: #e5e7eb;
-      color: #374151;
+
+    .btn-disconnect {
+      background: var(--bad-bg);
+      color: var(--bad-deep);
+      border: 1px solid var(--bad-border);
+      box-shadow: var(--shadow-sm);
     }
-    #disconnectBtn:hover:not(:disabled) {
-      background: #d1d5db;
+
+    .btn-calibrate {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -3px rgba(16, 185, 129, 0.35);
     }
-    .status {
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 16px;
-      background: #f3f4f6;
-      color: #374151;
+    .btn-calibrate:hover:not(:disabled) {
+      box-shadow: 0 8px 20px -3px rgba(16, 185, 129, 0.45);
     }
-    .status.connected {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .status.error {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-    #log {
-      background: #111827;
-      color: #e5e7eb;
-      border-radius: 10px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    .btn-soft {
+      background: var(--card-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.85rem;
       font-size: 0.8rem;
-      line-height: 1.5;
-      max-height: 220px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
     }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>UprightGO Connector</h1>
-    <p class="subtitle">Strict Web Bluetooth filter for Chrome &amp; Brave (no <code>acceptAllDevices</code> fallback).</p>
+    .btn-soft:hover:not(:disabled) { background: #e2e8f0; }
 
-    <div id="status" class="status">Disconnected</div>
-
-    <div class="btn-row">
-      <button id="connectBtn">Connect UprightGO</button>
-      <button id="disconnectBtn" disabled>Disconnect</button>
-    </div>
-
-    <div id="log">Ready. Tap "Connect UprightGO" to scan for matching sensors.</div>
-  </div>
-
-  <script>
-    const connectBtn = document.getElementById('connectBtn');
-    const disconnectBtn = document.getElementById('disconnectBtn');
-    const statusEl = document.getElementById('status');
-    const logEl = document.getElementById('log');
-
-    let currentDevice = null;
-    let currentServer = null;
-
-    function log(msg) {
-      const time = new Date().toLocaleTimeString();
-      logEl.textContent += `
-[${time}] ${msg}`;
-      logEl.scrollTop = logEl.scrollHeight;
+    .btn-danger-soft {
+      background: var(--bad-bg);
+      color: var(--bad-deep);
+      border: 1px solid var(--bad-border);
+      padding: 0.48rem 0.85rem;
+      font-size: 0.8rem;
     }
 
-    function setStatus(text, type = '') {
-      statusEl.textContent = text;
-      statusEl.className = 'status' + (type ? ' ' + type : '');
+    /* Hero Posture Visualizer Card */
+    .hero-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      flex: 1;
+      min-height: 0;
+      cursor: pointer;
+    }
+    .gauge-halo {
+      width: clamp(134px, 20.5dvh, 166px);
+      height: clamp(134px, 20.5dvh, 166px);
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2f6 100%);
+      box-shadow:
+        0 12px 26px -6px var(--good-glow),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.38rem;
+      flex-shrink: 0;
+      transition: box-shadow 0.3s ease;
+    }
+    .gauge-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--good-bg) 100%);
+      border: 4.5px solid var(--good);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease, background 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .person-svg {
+      width: clamp(68px, 10.5dvh, 86px);
+      height: clamp(68px, 10.5dvh, 86px);
+      overflow: visible;
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
+    }
+    #torsoGroup, #headGroup {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes ledPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.65); opacity: 0.55; }
+    }
+    @keyframes capsuleBuzz {
+      0%, 100% { transform: rotate(9deg) translateX(0px); }
+      25% { transform: rotate(9deg) translateX(-1.4px); }
+      75% { transform: rotate(9deg) translateX(1.4px); }
+    }
+    .sensor-pulsing {
+      animation: capsuleBuzz 0.14s infinite linear;
+      transform-origin: 36.5px 46px;
+    }
+    .sensor-led-active {
+      animation: ledPulse 1.2s infinite ease-in-out;
+      transform-origin: 36.5px 44px;
     }
 
-    async function connectUprightGO() {
-      if (!navigator.bluetooth) {
-        setStatus('Web Bluetooth not supported in this browser.', 'error');
-        log('Error: navigator.bluetooth is unavailable. Enable Web Bluetooth in chrome://flags or brave://flags.');
-        return;
-      }
-
-      try {
-        setStatus('Scanning for UprightGO...');
-        log('Opening filtered Bluetooth picker...');
-
-        const device = await navigator.bluetooth.requestDevice({
-          // Strict filters so both Chrome and Brave only show matching devices
-          filters: [
-            { services: ['0000aaa0-0000-1000-8000-00805f9b34fb'] },
-            { namePrefix: 'Upright' }
-          ],
-          optionalServices: [
-            0x1800, 0x1801, 0x180a,
-            0xaaa0, 0xaae0
-          ]
-        });
-
-        currentDevice = device;
-        device.addEventListener('gattserverdisconnected', onDisconnected);
-
-        log(`Selected device: ${device.name || 'Unnamed'} (${device.id})`);
-        setStatus('Connecting to GATT server...');
-
-        const server = await device.gatt.connect();
-        currentServer = server;
-
-        setStatus(`Connected: ${device.name || 'UprightGO'}`, 'connected');
-        log('GATT server connected successfully.');
-        connectBtn.disabled = true;
-        disconnectBtn.disabled = false;
-
-        return { device, server };
-      } catch (err) {
-        // Intentionally NO fallback to acceptAllDevices: true
-        setStatus('Connection cancelled or failed', 'error');
-        log(`Error: ${err.message || err}`);
-        throw err;
-      }
+    .angle-pill {
+      margin-top: -0.15rem;
+      padding: 0.06rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
     }
 
-    function onDisconnected() {
-      setStatus('Disconnected');
-      log('Device disconnected.');
-      connectBtn.disabled = false;
-      disconnectBtn.disabled = true;
-      currentServer = null;
+    .posture-headline {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--good-deep);
+      margin: 0;
+      letter-spacing: -0.02em;
+      transition: color 0.25s ease;
+    }
+    .posture-sub {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 0.14rem;
+      line-height: 1.25;
+      max-width: 96%;
+    }
+    .adaptive-live-pill {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.22rem;
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-deep);
+      border: 1px solid var(--accent-border);
+      font-size: 0.65rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .adaptive-live-pill.show {
+      display: inline-flex;
     }
 
-    function disconnectUprightGO() {
-      if (currentDevice && currentDevice.gatt.connected) {
-        currentDevice.gatt.disconnect();
-      } else {
-        onDisconnected();
-      }
+    /* Forward Slouch & Sideways Tilt Cards */
+    .axis-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.48rem;
+      margin-top: 0.42rem;
+      flex-shrink: 0;
+    }
+    .axis-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.44rem 0.68rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .axis-card.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      box-shadow: 0 4px 12px -4px var(--warn-glow);
+    }
+    .axis-card.alerting {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      box-shadow: 0 4px 12px -4px var(--bad-glow);
+    }
+    .axis-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .axis-dir {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .axis-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
 
-    connectBtn.addEventListener('click', () => {
-      connectUprightGO().catch(() => {});
-    });
+    /* Session Timer & Upright Goal Card */
+    .goal-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+      flex-shrink: 0;
+    }
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .timer-readout-group {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+    .session-timer-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      letter-spacing: -0.025em;
+    }
+    .timer-state-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.16rem 0.48rem;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .timer-state-tag.running {
+      background: var(--good-bg);
+      color: var(--good-deep);
+      border-color: var(--good-border);
+    }
+    .timer-state-tag.paused {
+      background: var(--warn-bg);
+      color: var(--warn-deep);
+      border-color: var(--warn-border);
+    }
+    .timer-state-tag.continuous {
+      background: var(--accent-bg);
+      color: var(--accent-deep);
+      border-color: var(--accent-border);
+    }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+    .btn-no-clock {
+      background: var(--card-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.34rem 0.56rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .btn-no-clock.active {
+      background: var(--accent-bg);
+      color: var(--accent-deep);
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px -2px rgba(14, 165, 233, 0.25);
+    }
+    .btn-timer-start {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      padding: 0.34rem 0.68rem;
+      font-size: 0.74rem;
+      box-shadow: 0 3px 10px -2px rgba(16, 185, 129, 0.35);
+    }
+    .btn-timer-pause {
+      background: var(--warn-bg);
+      color: var(--warn-deep);
+      border: 1px solid var(--warn-border);
+      padding: 0.34rem 0.68rem;
+      font-size: 0.74rem;
+    }
+    .btn-timer-stop {
+      background: var(--bad-bg);
+      color: var(--bad-deep);
+      border: 1px solid var(--bad-border);
+      padding: 0.34rem 0.64rem;
+      font-size: 0.74rem;
+    }
 
-    disconnectBtn.addEventListener('click', disconnectUprightGO);
-  </script>
-</body>
-</html>
+    .goal-section.hidden {
+      display: none;
+    }
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.3rem;
+      border-top: 1px solid var(--border);
+    }
+    .goal-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .goal-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.36rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .step-btn {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.85rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981 0%, #0ea5e9 100%);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .goal-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.69rem;
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.2rem;
+    }
+
+    /* Live Session KPI Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.48rem;
+      flex-shrink: 0;
+    }
+    .stat-card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid var(--border);
+      padding: 0.5rem 0.35rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .stat-lbl {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* History / Stats Tab */
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      align-items: end;
+      height: 128px;
+      padding-top: 0.8rem;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.32rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 28px;
+      background: linear-gradient(180deg, #10b981 0%, #0ea5e9 100%);
+      border-radius: 8px 8px 4px 4px;
+      min-height: 5px;
+      transition: height 0.35s ease;
+    }
+    .bar-fill.empty {
+      background: #e2e8f0;
+    }
+    .bar-lbl {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .bar-val {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+    }
+    .history-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 0.78rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .h
