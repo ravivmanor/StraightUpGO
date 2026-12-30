@@ -222,14 +222,6 @@
     .status-pill.reconnecting .status-dot {
       background: var(--warn);
     }
-    .status-pill.demo {
-      background: var(--accent-bg);
-      color: var(--accent-deep);
-      border-color: var(--accent-border);
-    }
-    .status-pill.demo .status-dot {
-      background: var(--accent);
-    }
 
     /* Tab Panels */
     .tab-panel {
@@ -245,7 +237,7 @@
       flex: 1;
       min-height: 0;
       justify-content: space-between;
-      gap: 0.48rem;
+      gap: 0.6rem;
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(5px); }
@@ -264,8 +256,8 @@
       outline: 1px solid var(--border);
     }
     #tabTraining .card {
-      padding: 0.68rem 0.85rem;
-      border-radius: 19px;
+      padding: 0.85rem 0.95rem;
+      border-radius: 20px;
     }
 
     /* Primary Action Pill Buttons */
@@ -341,7 +333,7 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
     }
     .hero-wrap {
       display: flex;
@@ -354,10 +346,10 @@
       cursor: pointer;
     }
     .gauge-halo {
-      width: clamp(134px, 20.5dvh, 166px);
-      height: clamp(134px, 20.5dvh, 166px);
+      width: clamp(164px, 26dvh, 210px);
+      height: clamp(164px, 26dvh, 210px);
       border-radius: 50%;
-      padding: 7px;
+      padding: 8px;
       background: linear-gradient(145deg, #ffffff 0%, #eef2f6 100%);
       box-shadow:
         0 12px 26px -6px var(--good-glow),
@@ -366,7 +358,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.38rem;
+      margin-bottom: 0.6rem;
       flex-shrink: 0;
       transition: box-shadow 0.3s ease;
     }
@@ -385,8 +377,8 @@
       position: relative;
     }
     .person-svg {
-      width: clamp(68px, 10.5dvh, 86px);
-      height: clamp(68px, 10.5dvh, 86px);
+      width: clamp(82px, 13dvh, 108px);
+      height: clamp(82px, 13dvh, 108px);
       overflow: visible;
       filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
     }
@@ -413,11 +405,11 @@
 
     .angle-pill {
       margin-top: -0.15rem;
-      padding: 0.06rem 0.48rem;
+      padding: 0.1rem 0.56rem;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(226, 232, 240, 0.9);
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--text);
@@ -425,7 +417,7 @@
     }
 
     .posture-headline {
-      font-size: 1.02rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--good-deep);
       margin: 0;
@@ -433,24 +425,24 @@
       transition: color 0.25s ease;
     }
     .posture-sub {
-      font-size: 0.73rem;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--muted);
-      margin-top: 0.14rem;
-      line-height: 1.25;
+      margin-top: 0.2rem;
+      line-height: 1.3;
       max-width: 96%;
     }
     .adaptive-live-pill {
       display: none;
       align-items: center;
       gap: 0.25rem;
-      margin-top: 0.22rem;
-      padding: 0.12rem 0.52rem;
+      margin-top: 0.35rem;
+      padding: 0.16rem 0.6rem;
       border-radius: 999px;
       background: var(--accent-bg);
       color: var(--accent-deep);
       border: 1px solid var(--accent-border);
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
@@ -458,353 +450,31 @@
       display: inline-flex;
     }
 
-    /* Compact Independent Tilt Box directly under main Slouch angle */
-    .tilt-sub-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 0.34rem;
-      flex-shrink: 0;
-    }
-    .tilt-sub-box {
-      width: 100%;
-      max-width: 240px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.34rem 0.68rem;
+    /* Reminders Counter Card */
+    .reminders-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      gap: 0.75rem;
+      flex-shrink: 0;
     }
-    .tilt-sub-box.warning {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-      box-shadow: 0 4px 12px -4px var(--warn-glow);
-    }
-    .tilt-sub-box.alerting {
-      background: var(--bad-bg);
-      border-color: var(--bad-border);
-      box-shadow: 0 4px 12px -4px var(--bad-glow);
-    }
-    .tilt-sub-label {
+    .reminders-info {
       display: flex;
       align-items: baseline;
-      gap: 0.35rem;
+      gap: 0.55rem;
     }
-    .axis-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.48rem;
-      margin-top: 0.42rem;
-      flex-shrink: 0;
-    }
-    .axis-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.44rem 0.68rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .axis-card.warning {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-      box-shadow: 0 4px 12px -4px var(--warn-glow);
-    }
-    .axis-card.alerting {
-      background: var(--bad-bg);
-      border-color: var(--bad-border);
-      box-shadow: 0 4px 12px -4px var(--bad-glow);
-    }
-    .axis-name {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .axis-dir {
-      font-size: 0.66rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-    .axis-val {
-      font-size: 1.02rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-
-    /* Session Timer & Upright Goal Card */
-    .goal-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.36rem;
-      flex-shrink: 0;
-    }
-    .timer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .timer-readout-group {
-      display: flex;
-      align-items: center;
-      gap: 0.38rem;
-    }
-    .session-timer-val {
-      font-size: 1.24rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      letter-spacing: -0.025em;
-    }
-    .timer-state-tag {
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.16rem 0.48rem;
-      border-radius: 999px;
-      background: var(--card-subtle);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .timer-state-tag.running {
-      background: var(--good-bg);
-      color: var(--good-deep);
-      border-color: var(--good-border);
-    }
-    .timer-state-tag.paused {
-      background: var(--warn-bg);
-      color: var(--warn-deep);
-      border-color: var(--warn-border);
-    }
-    .timer-state-tag.continuous {
-      background: var(--accent-bg);
-      color: var(--accent-deep);
-      border-color: var(--accent-border);
-    }
-    .timer-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.32rem;
-    }
-    .btn-no-clock {
-      background: var(--card-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      padding: 0.34rem 0.56rem;
-      font-size: 0.72rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .btn-no-clock.active {
-      background: var(--accent-bg);
-      color: var(--accent-deep);
-      border-color: var(--accent);
-      box-shadow: 0 2px 8px -2px rgba(14, 165, 233, 0.25);
-    }
-    .btn-timer-start {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      padding: 0.34rem 0.68rem;
-      font-size: 0.74rem;
-      box-shadow: 0 3px 10px -2px rgba(16, 185, 129, 0.35);
-    }
-    .btn-timer-pause {
-      background: var(--warn-bg);
-      color: var(--warn-deep);
-      border: 1px solid var(--warn-border);
-      padding: 0.34rem 0.68rem;
-      font-size: 0.74rem;
-    }
-    .btn-timer-stop {
-      background: var(--bad-bg);
-      color: var(--bad-deep);
-      border: 1px solid var(--bad-border);
-      padding: 0.34rem 0.64rem;
-      font-size: 0.74rem;
-    }
-
-    .goal-section.hidden {
-      display: none;
-    }
-    .goal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 0.3rem;
-      border-top: 1px solid var(--border);
-    }
-    .goal-title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-    .goal-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      padding: 0.12rem 0.36rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .step-btn {
-      width: 20px;
-      height: 20px;
-      padding: 0;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.85rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
-    }
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 0.25rem;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #10b981 0%, #0ea5e9 100%);
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .goal-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.69rem;
-      color: var(--muted);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      margin-top: 0.2rem;
-    }
-
-    /* Live Session KPI Row */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.48rem;
-      flex-shrink: 0;
-    }
-    .stat-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      outline: 1px solid var(--border);
-      padding: 0.5rem 0.35rem;
-      border-radius: 15px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .stat-val {
-      font-size: 1.02rem;
+    .reminders-count {
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--text);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
-    .stat-lbl {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-
-    /* History / Stats Tab */
-    .chart-bars {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 0.5rem;
-      align-items: end;
-      height: 128px;
-      padding-top: 0.8rem;
-    }
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.32rem;
-      height: 100%;
-      justify-content: flex-end;
-    }
-    .bar-fill {
-      width: 100%;
-      max-width: 28px;
-      background: linear-gradient(180deg, #10b981 0%, #0ea5e9 100%);
-      border-radius: 8px 8px 4px 4px;
-      min-height: 5px;
-      transition: height 0.35s ease;
-    }
-    .bar-fill.empty {
-      background: #e2e8f0;
-    }
-    .bar-lbl {
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .bar-val {
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.58rem;
-    }
-    .history-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 0.78rem 0.95rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .history-date {
+    .reminders-label {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text);
-    }
-    .history-meta {
-      font-size: 0.74rem;
-      font-weight: 500;
       color: var(--muted);
-      margin-top: 2px;
-    }
-    .history-badge {
-      font-size: 0.84rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: var(--good-bg);
-      color: var(--good-deep);
-      border: 1px solid var(--good-border);
-    }
-    .empty-state {
-      text-align: center;
-      padding: 1.4rem 0.6rem;
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.45;
     }
 
     /* Separated Controls Sections on Single Scrollable Page */
@@ -832,10 +502,10 @@
       gap: 0.85rem;
     }
 
-    /* Quick Preset Chips (2x2 Grid for 4 Modes) */
+    /* Quick Preset Chips (3 columns) */
     .preset-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       margin-bottom: 0.95rem;
     }
@@ -843,7 +513,7 @@
       background: #f8fafc;
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 0.58rem 0.5rem;
+      padding: 0.58rem 0.4rem;
       flex-direction: column;
       gap: 0.14rem;
       text-align: center;
@@ -858,47 +528,41 @@
       border-color: var(--good);
       box-shadow: 0 4px 12px -3px var(--good-glow);
     }
-    .preset-chip.adaptive-chip.active {
-      background: var(--accent-bg);
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px -3px rgba(14, 165, 233, 0.25);
-    }
     .preset-chip.active .preset-chip-title {
       color: var(--good-deep);
-    }
-    .preset-chip.adaptive-chip.active .preset-chip-title {
-      color: var(--accent-deep);
     }
     .preset-chip.active .preset-chip-sub {
       color: var(--good-deep);
       opacity: 0.85;
     }
-    .preset-chip.adaptive-chip.active .preset-chip-sub {
-      color: var(--accent-deep);
-      opacity: 0.85;
-    }
     .preset-chip-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: var(--text);
     }
     .preset-chip-sub {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 600;
       color: var(--muted);
     }
 
+    /* Adaptive Overlay Section (Under Mode Parameters) */
+    .adaptive-section {
+      margin-top: 1.05rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
     .adaptive-info-box {
       display: none;
       background: var(--accent-bg);
       border: 1px solid var(--accent-border);
       border-radius: 12px;
-      padding: 0.58rem 0.75rem;
+      padding: 0.65rem 0.8rem;
       font-size: 0.73rem;
       color: var(--accent-deep);
       font-weight: 600;
       line-height: 1.35;
-      margin-bottom: 0.9rem;
+      margin-top: 0.75rem;
     }
     .adaptive-info-box.show {
       display: block;
@@ -942,130 +606,6 @@
     }
     .switch input:checked + .switch-slider::before {
       transform: translateX(19px);
-    }
-
-    /* Redesigned History & Analytics Cards */
-    .history-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
-    }
-    .kpi-tile {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      outline: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 0.78rem 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.16rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .kpi-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .kpi-main {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.025em;
-    }
-    .kpi-sub {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--good-deep);
-    }
-
-    .bar-col.today .bar-lbl {
-      color: var(--accent-deep);
-      font-weight: 800;
-    }
-    .bar-col.today .bar-fill:not(.empty) {
-      background: linear-gradient(180deg, #0ea5e9 0%, #10b981 100%);
-      box-shadow: 0 4px 10px -2px rgba(14, 165, 233, 0.4);
-    }
-
-    .history-item-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.78rem 0.88rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.48rem;
-      box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .history-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .history-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.42rem;
-    }
-    .history-badge.warn {
-      background: var(--warn-bg);
-      color: var(--warn-deep);
-      border-color: var(--warn-border);
-    }
-    .history-badge.bad {
-      background: var(--bad-bg);
-      color: var(--bad-deep);
-      border-color: var(--bad-border);
-    }
-    .btn-icon-del {
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border-radius: 999px;
-      background: #f8fafc;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .btn-icon-del:hover {
-      background: var(--bad-bg);
-      color: var(--bad-deep);
-      border-color: var(--bad-border);
-    }
-    .mini-ratio-track {
-      width: 100%;
-      height: 5px;
-      background: var(--bad-bg);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .mini-ratio-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #10b981, #0ea5e9);
-      border-radius: 999px;
-    }
-    .history-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.36rem;
-      font-size: 0.69rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .h-chip {
-      background: #f1f5f9;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
     }
 
     /* Controls Tab Styling */
@@ -1138,13 +678,63 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+
+    /* Slider Protection: only draggable by pressing directly on the thumb/tick */
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 22px;
+      background: transparent;
+      pointer-events: none; /* Ignore clicks/taps on the track */
+      touch-action: pan-y;
+      margin: 0;
+    }
+    input[type="range"]:focus {
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
       width: 100%;
       height: 6px;
       border-radius: 999px;
       background: #e2e8f0;
-      accent-color: var(--accent);
-      cursor: pointer;
+      pointer-events: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      margin-top: -8px;
+      pointer-events: auto; /* Only the thumb is interactive */
+      cursor: grab;
+      touch-action: none;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.08);
+    }
+    input[type="range"]::-moz-range-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      pointer-events: none;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      pointer-events: auto; /* Only the thumb is interactive */
+      cursor: grab;
+      touch-action: none;
     }
 
     .setting-row {
@@ -1193,18 +783,7 @@
       gap: 0.5rem;
     }
 
-    .raw-readout {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.73rem;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 0.62rem 0.78rem;
-      border-radius: 12px;
-      color: var(--text-secondary);
-      word-break: break-word;
-    }
-
-    /* Floating Frosted Bottom Navigation Bar (3 Tabs) */
+    /* Floating Frosted Bottom Navigation Bar (2 Tabs: Training, Controls) */
     .bottom-nav {
       position: fixed;
       bottom: 0.55rem;
@@ -1229,7 +808,7 @@
       border-radius: 999px;
       padding: 0.28rem;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 0.28rem;
     }
     .nav-tab {
@@ -1364,70 +943,15 @@
           <div id="postureSub" class="posture-sub">Turn on your UprightGO and tap Connect Sensor</div>
           <div id="adaptiveLivePill" class="adaptive-live-pill">Adaptive · +0° auto</div>
         </div>
-
-        <div class="tilt-sub-wrap">
-          <div id="tiltCard" class="tilt-sub-box">
-            <div class="tilt-sub-label">
-              <span class="axis-name">Sideways Tilt</span>
-              <span id="tiltDir" class="axis-dir">Centered</span>
-            </div>
-            <div id="rollVal" class="axis-val" style="font-size:0.9rem;">0°</div>
-          </div>
-        </div>
       </div>
 
-      <!-- Session Timer & Upright Goal Card -->
-      <div class="card goal-card">
-        <div class="timer-header">
-          <div class="timer-readout-group">
-            <span id="sessionTimerVal" class="session-timer-val">00:00</span>
-            <span id="timerStateTag" class="timer-state-tag">Stopped</span>
-          </div>
-          <div class="timer-controls">
-            <button id="noClockToggleBtn" class="btn-no-clock" type="button" title="Stay on without a clock">∞</button>
-            <button id="timerStartPauseBtn" class="btn-timer-start" type="button">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              Start
-            </button>
-            <button id="timerStopBtn" class="btn-timer-stop" type="button" disabled title="Stop and save session to History">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
-              Stop
-            </button>
-          </div>
+      <!-- Reminders Counter & Reset Card -->
+      <div class="card reminders-card">
+        <div class="reminders-info">
+          <span id="slouchCountVal" class="reminders-count">0</span>
+          <span class="reminders-label">Reminders</span>
         </div>
-
-        <div id="goalSection" class="goal-section">
-          <div class="goal-top">
-            <span class="goal-title">Session Upright Goal</span>
-            <div class="goal-stepper">
-              <button id="goalMinusBtn" class="step-btn" type="button" title="Decrease goal by 5 min">−</button>
-              <span id="goalTargetLabel">15 min</span>
-              <button id="goalPlusBtn" class="step-btn" type="button" title="Increase goal by 5 min">+</button>
-            </div>
-          </div>
-          <div class="progress-track">
-            <div id="goalProgressFill" class="progress-fill"></div>
-          </div>
-          <div class="goal-meta">
-            <span id="goalProgressText">0:00 / 15:00 upright</span>
-            <span id="goalPercentText">0%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div id="scoreVal" class="stat-val">100%</div>
-          <div class="stat-lbl">Posture Score</div>
-        </div>
-        <div class="stat-card">
-          <div id="uprightTimeVal" class="stat-val">00:00</div>
-          <div class="stat-lbl">Upright Time</div>
-        </div>
-        <div class="stat-card">
-          <div id="slouchCountVal" class="stat-val">0</div>
-          <div class="stat-lbl">Reminders</div>
-        </div>
+        <button id="resetRemindersBtn" class="btn-soft" type="button">Reset</button>
       </div>
     </main>
 
@@ -1449,7 +973,7 @@
           <div class="section-header" style="margin-bottom:0.75rem;">
             <div>
               <h3 class="section-title">Sensitivity & Timing</h3>
-              <span class="setting-desc">4 modes including Adaptive auto-relax</span>
+              <span class="setting-desc">Choose a base mode and customize thresholds</span>
             </div>
             <span id="savedToast" class="saved-toast">Saved</span>
           </div>
@@ -1457,63 +981,16 @@
           <div class="preset-row">
             <button type="button" class="preset-chip" data-preset="strict">
               <span class="preset-chip-title">Strict Focus</span>
-              <span class="preset-chip-sub">12° / 8° · 3s</span>
+              <span class="preset-chip-sub">12° · 3s</span>
             </button>
             <button type="button" class="preset-chip" data-preset="balanced">
               <span class="preset-chip-title">Balanced Desk</span>
-              <span class="preset-chip-sub">16° / 10° · 4s</span>
+              <span class="preset-chip-sub">16° · 4s</span>
             </button>
             <button type="button" class="preset-chip" data-preset="relaxed">
               <span class="preset-chip-title">Relaxed</span>
-              <span class="preset-chip-sub">22° / 14° · 6s</span>
+              <span class="preset-chip-sub">22° · 6s</span>
             </button>
-            <button type="button" class="preset-chip adaptive-chip" data-preset="adaptive">
-              <span class="preset-chip-title">Adaptive (Auto)</span>
-              <span class="preset-chip-sub">16° / 10° · 4s</span>
-            </button>
-          </div>
-
-          <div id="adaptiveInfoBox" class="adaptive-info-box">
-            <div style="margin-bottom:0.65rem;">
-              <strong>Adaptive Mode Settings:</strong> <span id="adaptiveSummaryText">If you trigger 3+ buzzes within 2 min, slouch widens by +5° and tilt by +4° (max +15°/+12°). After 3 quiet min, it tightens back down.</span>
-            </div>
-            <div class="control-list" style="gap:0.75rem; padding-top:0.55rem; border-top:1px solid var(--accent-border);">
-              <div class="slider-block">
-                <div class="slider-top">
-                  <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Slouch Angle Step</span>
-                  <span id="adaptiveSlouchStepDisplay" class="slider-badge">+5°</span>
-                </div>
-                <input type="range" id="adaptiveSlouchStepSlider" min="1" max="15" value="5">
-              </div>
-              <div class="slider-block">
-                <div class="slider-top">
-                  <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Tilt Angle Step</span>
-                  <span id="adaptiveTiltStepDisplay" class="slider-badge">+4°</span>
-                </div>
-                <input type="range" id="adaptiveTiltStepSlider" min="1" max="15" value="4">
-              </div>
-              <div class="slider-block">
-                <div class="slider-top">
-                  <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Buzzes Before Adapting</span>
-                  <span id="adaptiveBuzzCountDisplay" class="slider-badge">3 buzzes</span>
-                </div>
-                <input type="range" id="adaptiveBuzzCountSlider" min="1" max="10" value="3">
-              </div>
-              <div class="slider-block">
-                <div class="slider-top">
-                  <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Rolling Time Window</span>
-                  <span id="adaptiveWindowMinsDisplay" class="slider-badge">2 min</span>
-                </div>
-                <input type="range" id="adaptiveWindowMinsSlider" min="1" max="10" value="2">
-              </div>
-              <div class="slider-block">
-                <div class="slider-top">
-                  <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Calm Time to Tighten Back</span>
-                  <span id="adaptiveCalmMinsDisplay" class="slider-badge">3 min</span>
-                </div>
-                <input type="range" id="adaptiveCalmMinsSlider" min="1" max="15" value="3">
-              </div>
-            </div>
           </div>
 
           <div class="control-list">
@@ -1526,17 +1003,6 @@
                 <span id="slouchThreshDisplay" class="slider-badge">16°</span>
               </div>
               <input type="range" id="slouchThreshSlider" min="5" max="40" value="16">
-            </div>
-
-            <div class="slider-block">
-              <div class="slider-top">
-                <div>
-                  <span class="slider-label">Sideways Tilt Limit</span>
-                  <span class="slider-hint">· Left/right shoulder lean</span>
-                </div>
-                <span id="tiltThreshDisplay" class="slider-badge">10°</span>
-              </div>
-              <input type="range" id="tiltThreshSlider" min="5" max="40" value="10">
             </div>
 
             <div class="slider-block">
@@ -1561,15 +1027,65 @@
               <input type="range" id="repeatSlider" min="2" max="20" value="6">
             </div>
           </div>
+
+          <!-- Adaptive Menu (Overlaid on existing 3 modes, placed under mode parameters) -->
+          <div class="adaptive-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+              <div class="setting-info">
+                <span class="setting-name">Adaptive (Auto-Relax)</span>
+                <span class="setting-desc">Automatically widen slouch limit after frequent reminders</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="adaptiveToggleCheck">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div id="adaptiveInfoBox" class="adaptive-info-box">
+              <div style="margin-bottom:0.65rem;">
+                <strong>Adaptive Settings:</strong> <span id="adaptiveSummaryText">If you trigger 3+ buzzes within 2 min, slouch widens by +5° (max +15°). After 3 quiet min, it tightens back down.</span>
+              </div>
+              <div class="control-list" style="gap:0.75rem; padding-top:0.55rem; border-top:1px solid var(--accent-border);">
+                <div class="slider-block">
+                  <div class="slider-top">
+                    <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Slouch Angle Step</span>
+                    <span id="adaptiveSlouchStepDisplay" class="slider-badge">+5°</span>
+                  </div>
+                  <input type="range" id="adaptiveSlouchStepSlider" min="1" max="15" value="5">
+                </div>
+                <div class="slider-block">
+                  <div class="slider-top">
+                    <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Buzzes Before Adapting</span>
+                    <span id="adaptiveBuzzCountDisplay" class="slider-badge">3 buzzes</span>
+                  </div>
+                  <input type="range" id="adaptiveBuzzCountSlider" min="1" max="10" value="3">
+                </div>
+                <div class="slider-block">
+                  <div class="slider-top">
+                    <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Rolling Time Window</span>
+                    <span id="adaptiveWindowMinsDisplay" class="slider-badge">2 min</span>
+                  </div>
+                  <input type="range" id="adaptiveWindowMinsSlider" min="1" max="10" value="2">
+                </div>
+                <div class="slider-block">
+                  <div class="slider-top">
+                    <span class="slider-label" style="font-size:0.76rem; color:var(--accent-deep);">Calm Time to Tighten Back</span>
+                    <span id="adaptiveCalmMinsDisplay" class="slider-badge">3 min</span>
+                  </div>
+                  <input type="range" id="adaptiveCalmMinsSlider" min="1" max="15" value="3">
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- SECTION 2: ALERTS, HAPTICS & SHOULDER REMINDERS -->
+      <!-- SECTION 2: ALERTS & HAPTICS -->
       <div class="ctrl-section-divider">Alerts & Haptics</div>
       <div id="subPaneAlerts" class="ctrl-subpane">
         <div class="card">
           <div class="section-header" style="margin-bottom:0.85rem;">
-            <h3 class="section-title">Slouch & Tilt Alert Haptics</h3>
+            <h3 class="section-title">Slouch Alert Haptics</h3>
           </div>
 
           <div class="control-list">
@@ -1588,7 +1104,7 @@
 
             <div class="setting-row">
               <div class="setting-info">
-                <span class="setting-name">Slouch / Tilt Buzz Cadence</span>
+                <span class="setting-name">Slouch Buzz Cadence</span>
                 <span class="setting-desc">Pulse count when posture drifts</span>
               </div>
               <select id="vibPattern">
@@ -1608,48 +1124,10 @@
               </div>
               <input type="range" id="durationSlider" min="150" max="1000" step="50" value="300">
             </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-header" style="margin-bottom:0.85rem;">
-            <div>
-              <h3 class="section-title">Shoulder-Roll Reset Reminder</h3>
-              <span class="setting-desc">Distinct rhythm to roll shoulders back & down</span>
-            </div>
-          </div>
-
-          <div class="control-list">
-            <div class="setting-row" style="padding-top:0; border-top:none;">
-              <div class="setting-info">
-                <span class="setting-name">Reminder Frequency</span>
-                <span class="setting-desc">Active session interval</span>
-              </div>
-              <select id="shoulderIntervalSelect">
-                <option value="0">Off</option>
-                <option value="10">Every 10 min</option>
-                <option value="15" selected>Every 15 min</option>
-                <option value="20">Every 20 min</option>
-                <option value="30">Every 30 min</option>
-              </select>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <span class="setting-name">Shoulder Buzz Signature</span>
-                <span class="setting-desc">Feels distinct from slouch alerts</span>
-              </div>
-              <select id="shoulderPatternSelect">
-                <option value="taps" selected>3x Quick Micro-Taps</option>
-                <option value="morse">Long–Short–Long (— · —)</option>
-                <option value="wave">Gentle Double Wave</option>
-              </select>
-            </div>
 
             <div class="footer-actions">
               <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
                 <button id="testVibBtn" class="btn-soft" type="button" disabled>Test Slouch</button>
-                <button id="testShoulderBtn" class="btn-soft" type="button" disabled>Test Shoulder</button>
                 <button id="stopVibBtn" class="btn-danger-soft" type="button" disabled>Stop</button>
               </div>
             </div>
@@ -1657,7 +1135,7 @@
         </div>
       </div>
 
-      <!-- SECTION 3: BATTERY SAVER, HARDWARE & DIAGNOSTICS -->
+      <!-- SECTION 3: BATTERY & STEALTH OPTIMIZATION -->
       <div class="ctrl-section-divider">Device & Power</div>
       <div id="subPaneDevice" class="ctrl-subpane">
         <div class="card">
@@ -1699,153 +1177,13 @@
                 <span class="switch-slider"></span>
               </label>
             </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <span class="setting-name">Stay On Without a Clock (∞)</span>
-                <span class="setting-desc">Hide session timer & goal bar while keeping live alerts active</span>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="noClockCheck">
-                <span class="switch-slider"></span>
-              </label>
-            </div>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="section-header" style="margin-bottom:0.85rem;">
-            <h3 class="section-title">Hardware & Diagnostics</h3>
-          </div>
-
-          <div class="control-list">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
-              <div class="setting-info">
-                <span class="setting-name">Demo Simulation Mode</span>
-                <span class="setting-desc">Test posture angles & alerts without hardware</span>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="demoModeCheck">
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <span class="setting-name">Swap Pitch / Roll Axes</span>
-                <span class="setting-desc">Enable if sensor is mounted sideways</span>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="swapAxesCheck">
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <span class="setting-name">Scan All BLE Devices</span>
-                <span class="setting-desc">Show unfiltered Bluetooth list</span>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="scanAllBleCheck">
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <span class="setting-name">Motor Characteristic</span>
-                <span class="setting-desc">BLE GATT vibration channel</span>
-              </div>
-              <select id="vibCharSelect">
-                <option value="aad3">0xaad3 (Default)</option>
-                <option value="aad4">0xaad4</option>
-                <option value="aad6">0xaad6</option>
-                <option value="aab1">0xaab1</option>
-                <option value="aae2">0xaae2</option>
-              </select>
-            </div>
-
-            <div id="debugBar" class="raw-readout">Awaiting accelerometer stream...</div>
-
-            <div class="footer-actions">
-              <span class="setting-desc">Restore app preferences</span>
-              <button id="resetSettingsBtn" class="btn-soft" type="button">Reset All Defaults</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: HISTORY & STATS -->
-    <section id="tabHistory" class="tab-panel">
-      <div class="history-kpi-grid">
-        <div class="kpi-tile">
-          <div class="kpi-top">
-            <span>Total Upright</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-          </div>
-          <div id="allTimeUprightVal" class="kpi-main">0m</div>
-          <div id="todayUprightSub" class="kpi-sub">0m today</div>
-        </div>
-
-        <div class="kpi-tile">
-          <div class="kpi-top">
-            <span>Avg Posture Score</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <div id="allTimeAvgScoreVal" class="kpi-main">100%</div>
-          <div id="bestScoreSub" class="kpi-sub">Best: --</div>
-        </div>
-
-        <div class="kpi-tile">
-          <div class="kpi-top">
-            <span>Active Streak</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <div id="streakDaysVal" class="kpi-main">0d</div>
-          <div id="allTimeSessionsSub" class="kpi-sub">0 sessions</div>
-        </div>
-
-        <div class="kpi-tile">
-          <div class="kpi-top">
-            <span>Avg Reminders</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </div>
-          <div id="avgRemindersVal" class="kpi-main">0.0</div>
-          <div class="kpi-sub">per session</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-header" style="margin-bottom:0.4rem;">
-          <div>
-            <h3 class="section-title">Last 7 Days Upright Time</h3>
-            <span id="weeklyTotalSub" class="setting-desc">0 min total this week</span>
-          </div>
-        </div>
-        <div id="weeklyChart" class="chart-bars"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-header">
-          <div>
-            <h3 class="section-title">Session Log</h3>
-            <span id="sessionLogCountSub" class="setting-desc">0 recorded sessions</span>
-          </div>
-          <div style="display:flex; gap:0.4rem;">
-            <button id="exportCsvBtn" class="btn-soft" type="button" style="padding:0.35rem 0.7rem; font-size:0.75rem;">Export CSV</button>
-            <button id="clearHistoryBtn" class="btn-danger-soft" type="button" style="padding:0.35rem 0.7rem; font-size:0.75rem;">Clear All</button>
-          </div>
-        </div>
-        <div id="historyList" class="history-list">
-          <div class="empty-state">No completed sessions yet. Connect your sensor or start a timer to record your first session!</div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Floating Frosted Bottom Tab Bar (3 Tabs: Training, Controls, History) -->
+  <!-- Floating Frosted Bottom Tab Bar (2 Tabs: Training, Controls) -->
   <nav class="bottom-nav" aria-label="App Navigation">
     <div class="nav-inner">
       <button id="navTrainingBtn" class="nav-tab active" type="button">
@@ -1868,14 +1206,6 @@
           <line x1="17" y1="16" x2="23" y2="16"/>
         </svg>
         Controls
-      </button>
-      <button id="navHistoryBtn" class="nav-tab" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6" y1="20" x2="6" y2="14"/>
-        </svg>
-        History
       </button>
     </div>
   </nav>
@@ -1975,7 +1305,7 @@
         const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || isLocalhost)) {
           const swCode = `
-            const CACHE_NAME = 'uprightgo-pwa-v11';
+            const CACHE_NAME = 'uprightgo-pwa-v13';
             self.addEventListener('install', (event) => {
               self.skipWaiting();
               event.waitUntil(
@@ -2021,40 +1351,30 @@
     // =========================================================================
     // 2. APPLICATION STATE & BLE UUID DEFINITIONS
     // =========================================================================
-    const STORAGE_KEY = 'uprightgo_companion_settings_v6';
-    const HISTORY_KEY = 'uprightgo_companion_history_v1';
+    const STORAGE_KEY = 'uprightgo_companion_settings_v7';
+    const DEFAULT_VIB_CHAR = 'aad3';
 
     const DEFAULT_PRESETS = {
-      strict:   { slouch: 12, tilt: 8,  delay: 3, repeat: 5 },
-      balanced: { slouch: 16, tilt: 10, delay: 4, repeat: 6 },
-      relaxed:  { slouch: 22, tilt: 14, delay: 6, repeat: 8 },
-      adaptive: { slouch: 16, tilt: 10, delay: 4, repeat: 6 }
+      strict:   { slouch: 12, delay: 3, repeat: 5 },
+      balanced: { slouch: 16, delay: 4, repeat: 6 },
+      relaxed:  { slouch: 22, delay: 6, repeat: 8 }
     };
 
     const DEFAULTS = {
       slouchThreshold: 16,
-      tiltThreshold: 10,
       delay: 4,
       repeatInterval: 6,
       duration: 300,
       pattern: '2',
       alertMode: 'both',
-      shoulderInterval: 15,
-      shoulderPattern: 'taps',
       batterySaver: true,
       pollIntervalMs: 500,
-      vibChar: 'aad3',
-      swapAxes: false,
-      scanAllBle: false,
       stealthMode: true,
-      noClockMode: false,
-      goalMinutes: 15,
       activePreset: 'balanced',
+      adaptiveEnabled: false,
       customPresets: JSON.parse(JSON.stringify(DEFAULT_PRESETS)),
       adaptiveSlouchStep: 5,
-      adaptiveTiltStep: 4,
       adaptiveMaxSlouchBonus: 15,
-      adaptiveMaxTiltBonus: 12,
       adaptiveBuzzCount: 3,
       adaptiveWindowMins: 2,
       adaptiveCalmMins: 3
@@ -2080,16 +1400,25 @@
     let accelNotifyActive = false;
     let batteryPollTimer = null;
     let baselineBasis = null;
+    let originalUprightBasis = null;
+    let isReclinedMode = false;
     let latestVec = null;
+
+    // Hold-Timer Auto-Baseline & Debounce State
+    const RECLINE_ANGLE_THRESH = -6;    // Backward lean (degrees) to begin recline hold timer
+    const RECLINE_HOLD_MS = 3000;       // 3s steady backward hold updates baseline
+    const RECLINE_STILL_BAND = 3;       // ±3° stillness window
+    const SNAPBACK_ANGLE_BAND = 8;      // ±8° around original upright baseline
+    const SNAPBACK_HOLD_MS = 2000;      // 2s steady hold near upright snaps baseline back
+    const SLOUCH_DEBOUNCE_SAMPLES = 2;  // Require 2 consecutive samples over slouch limit
+
+    let reclineHoldStart = null;
+    let reclineAnchorPitch = null;
+    let snapbackHoldStart = null;
+    let slouchConsecutiveCount = 0;
     let isConnected = false;
     let manualDisconnectRequested = false;
     let reconnectTimer = null;
-
-    // Demo simulation state
-    let isDemoMode = false;
-    let demoIntervalId = null;
-    let demoPhase = 0;
-    let demoBatteryLevel = 88;
 
     // Vibration & Reminder State Machine
     let patternAbortId = 0;
@@ -2097,17 +1426,14 @@
     let gattQueue = Promise.resolve();
     let slouchStartTime = null;
     let lastReminderTime = 0;
+    let alertCount = 0;
 
-    // Adaptive (4th Mode) Auto-Relax State
+    // Adaptive Overlay State
     const adaptiveState = {
       slouchBonus: 0,
-      tiltBonus: 0,
       maxSlouchBonus: 15,
-      maxTiltBonus: 12,
       slouchStepUp: 5,
-      tiltStepUp: 4,
       slouchStepDown: 5,
-      tiltStepDown: 4,
       buzzWindowMs: 120000,   // 2 minutes rolling window
       calmWindowMs: 180000,   // 3 minutes with no buzzes to tighten back down
       buzzTriggerCount: 3,    // 3+ buzzes in 2 min triggers auto-relax
@@ -2115,19 +1441,8 @@
       lastCalmCheck: Date.now()
     };
 
-    // Session & Timer State
-    let noClockMode = false;
-    let sessionRunning = false;
-    let sessionElapsedMs = 0;
-    let lastTimerIntervalTick = null;
-    let uprightMs = 0;
-    let slouchMs = 0;
-    let lastSensorTick = Date.now();
-    let alertCount = 0;
-    let lastShoulderReminderElapsedMs = 0;
-    let shoulderBannerUntil = 0;
-    let goalMinutes = DEFAULTS.goalMinutes;
     let activePreset = DEFAULTS.activePreset;
+    let adaptiveEnabled = DEFAULTS.adaptiveEnabled;
     let customPresets = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
     let toastTimer = null;
 
@@ -2139,46 +1454,33 @@
     // =========================================================================
     const navTrainingBtn = document.getElementById('navTrainingBtn');
     const navControlsBtn = document.getElementById('navControlsBtn');
-    const navHistoryBtn = document.getElementById('navHistoryBtn');
     const tabTraining = document.getElementById('tabTraining');
     const tabControls = document.getElementById('tabControls');
-    const tabHistory = document.getElementById('tabHistory');
+
+    const TAB_ORDER = ['training', 'controls'];
+    let currentTabName = 'training';
 
     function switchTab(target) {
-      [tabTraining, tabControls, tabHistory].forEach(p => p.classList.remove('active'));
-      [navTrainingBtn, navControlsBtn, navHistoryBtn].forEach(b => b.classList.remove('active'));
+      currentTabName = target;
+      [tabTraining, tabControls].forEach(p => p.classList.remove('active'));
+      [navTrainingBtn, navControlsBtn].forEach(b => b.classList.remove('active'));
 
       if (target === 'training') {
         document.body.classList.add('no-scroll-view');
         tabTraining.classList.add('active');
         navTrainingBtn.classList.add('active');
-      } else if (target === 'controls') {
+      } else {
         document.body.classList.remove('no-scroll-view');
         tabControls.classList.add('active');
         navControlsBtn.classList.add('active');
-      } else {
-        document.body.classList.remove('no-scroll-view');
-        tabHistory.classList.add('active');
-        navHistoryBtn.classList.add('active');
-        renderHistoryTab();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     navTrainingBtn.addEventListener('click', () => switchTab('training'));
     navControlsBtn.addEventListener('click', () => switchTab('controls'));
-    navHistoryBtn.addEventListener('click', () => switchTab('history'));
 
     // Horizontal Screen Swipe Navigation between Tabs
-    const TAB_ORDER = ['training', 'controls', 'history'];
-    let currentTabName = 'training';
-
-    const origSwitchTab = switchTab;
-    switchTab = function(target) {
-      currentTabName = target;
-      origSwitchTab(target);
-    };
-
     let swipeStartX = 0;
     let swipeStartY = 0;
     let swipeStartTime = 0;
@@ -2219,25 +1521,16 @@
     const connectToggleBtn = document.getElementById('connectToggleBtn');
     const calibrateBtn = document.getElementById('calibrateBtn');
     const testVibBtn = document.getElementById('testVibBtn');
-    const testShoulderBtn = document.getElementById('testShoulderBtn');
     const stopVibBtn = document.getElementById('stopVibBtn');
+    const resetRemindersBtn = document.getElementById('resetRemindersBtn');
+    const slouchCountVal = document.getElementById('slouchCountVal');
 
-    const resetSettingsBtn = document.getElementById('resetSettingsBtn');
-    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-    const exportCsvBtn = document.getElementById('exportCsvBtn');
     const installPwaBtn = document.getElementById('installPwaBtn');
     const heroTapZone = document.getElementById('heroTapZone');
 
     const batteryPill = document.getElementById('batteryPill');
     const batteryText = document.getElementById('batteryText');
     const batteryFillRect = document.getElementById('batteryFillRect');
-
-    const sessionTimerVal = document.getElementById('sessionTimerVal');
-    const timerStateTag = document.getElementById('timerStateTag');
-    const noClockToggleBtn = document.getElementById('noClockToggleBtn');
-    const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
-    const timerStopBtn = document.getElementById('timerStopBtn');
-    const goalSection = document.getElementById('goalSection');
 
     const statusPill = document.getElementById('statusPill');
     const statusText = document.getElementById('statusText');
@@ -2262,50 +1555,29 @@
     const postureHeadline = document.getElementById('postureHeadline');
     const postureSub = document.getElementById('postureSub');
     const adaptiveLivePill = document.getElementById('adaptiveLivePill');
+
+    const adaptiveToggleCheck = document.getElementById('adaptiveToggleCheck');
     const adaptiveInfoBox = document.getElementById('adaptiveInfoBox');
     const adaptiveSummaryText = document.getElementById('adaptiveSummaryText');
     const adaptiveSlouchStepSlider = document.getElementById('adaptiveSlouchStepSlider');
-    const adaptiveTiltStepSlider = document.getElementById('adaptiveTiltStepSlider');
     const adaptiveBuzzCountSlider = document.getElementById('adaptiveBuzzCountSlider');
     const adaptiveWindowMinsSlider = document.getElementById('adaptiveWindowMinsSlider');
     const adaptiveCalmMinsSlider = document.getElementById('adaptiveCalmMinsSlider');
 
-    const tiltCard = document.getElementById('tiltCard');
-    const rollValEl = document.getElementById('rollVal');
-    const tiltDirEl = document.getElementById('tiltDir');
-
-    const goalMinusBtn = document.getElementById('goalMinusBtn');
-    const goalPlusBtn = document.getElementById('goalPlusBtn');
-    const goalTargetLabel = document.getElementById('goalTargetLabel');
-    const goalProgressFill = document.getElementById('goalProgressFill');
-    const goalProgressText = document.getElementById('goalProgressText');
-    const goalPercentText = document.getElementById('goalPercentText');
-
     const slouchThreshSlider = document.getElementById('slouchThreshSlider');
-    const tiltThreshSlider = document.getElementById('tiltThreshSlider');
     const delaySlider = document.getElementById('delaySlider');
     const repeatSlider = document.getElementById('repeatSlider');
     const durationSlider = document.getElementById('durationSlider');
     const vibPatternSelect = document.getElementById('vibPattern');
     const alertModeSelect = document.getElementById('alertMode');
-    const shoulderIntervalSelect = document.getElementById('shoulderIntervalSelect');
-    const shoulderPatternSelect = document.getElementById('shoulderPatternSelect');
     const batterySaverCheck = document.getElementById('batterySaverCheck');
     const batterySaverDesc = document.getElementById('batterySaverDesc');
     const pollIntervalSelect = document.getElementById('pollIntervalSelect');
-    const vibCharSelect = document.getElementById('vibCharSelect');
-    const swapAxesCheck = document.getElementById('swapAxesCheck');
-    const scanAllBleCheck = document.getElementById('scanAllBleCheck');
     const stealthModeCheck = document.getElementById('stealthModeCheck');
-    const noClockCheck = document.getElementById('noClockCheck');
-    const demoModeCheck = document.getElementById('demoModeCheck');
     const savedToast = document.getElementById('savedToast');
-    const debugBar = document.getElementById('debugBar');
 
     const ICON_CONNECT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg> Connect Sensor`;
     const ICON_DISCONNECT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Disconnect`;
-    const ICON_PLAY = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
-    const ICON_PAUSE = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
 
     if (installPwaBtn) {
       installPwaBtn.addEventListener('click', async () => {
@@ -2317,16 +1589,24 @@
       });
     }
 
+    // Reset Reminders Counter
+    resetRemindersBtn.addEventListener('click', () => {
+      alertCount = 0;
+      slouchCountVal.textContent = '0';
+      slouchStartTime = null;
+      lastReminderTime = 0;
+      resetAdaptiveBonus();
+    });
+
     // =========================================================================
-    // 4. ADAPTIVE AUTO-RELAX HELPERS
+    // 4. ADAPTIVE AUTO-RELAX HELPERS (Overlaid on Active Mode)
     // =========================================================================
     function isAdaptiveActive() {
-      return activePreset === 'adaptive';
+      return adaptiveEnabled;
     }
 
     function resetAdaptiveBonus() {
       adaptiveState.slouchBonus = 0;
-      adaptiveState.tiltBonus = 0;
       adaptiveState.buzzTimestamps = [];
       adaptiveState.lastCalmCheck = Date.now();
       syncLabels();
@@ -2342,17 +1622,10 @@
       adaptiveState.lastCalmCheck = now;
 
       if (adaptiveState.buzzTimestamps.length >= adaptiveState.buzzTriggerCount) {
-        if (
-          adaptiveState.slouchBonus < adaptiveState.maxSlouchBonus ||
-          adaptiveState.tiltBonus < adaptiveState.maxTiltBonus
-        ) {
+        if (adaptiveState.slouchBonus < adaptiveState.maxSlouchBonus) {
           adaptiveState.slouchBonus = Math.min(
             adaptiveState.maxSlouchBonus,
             adaptiveState.slouchBonus + adaptiveState.slouchStepUp
-          );
-          adaptiveState.tiltBonus = Math.min(
-            adaptiveState.maxTiltBonus,
-            adaptiveState.tiltBonus + adaptiveState.tiltStepUp
           );
           adaptiveState.buzzTimestamps = [];
           syncLabels();
@@ -2362,9 +1635,8 @@
 
     function getEffectiveThresholds() {
       const baseSlouch = parseInt(slouchThreshSlider.value, 10);
-      const baseTilt = parseInt(tiltThreshSlider.value, 10);
       if (!isAdaptiveActive()) {
-        return { slouch: baseSlouch, tilt: baseTilt, slouchBonus: 0, tiltBonus: 0 };
+        return { slouch: baseSlouch, slouchBonus: 0 };
       }
 
       const now = Date.now();
@@ -2373,20 +1645,17 @@
       );
 
       if (
-        (adaptiveState.slouchBonus > 0 || adaptiveState.tiltBonus > 0) &&
+        adaptiveState.slouchBonus > 0 &&
         now - adaptiveState.lastCalmCheck >= adaptiveState.calmWindowMs
       ) {
         adaptiveState.slouchBonus = Math.max(0, adaptiveState.slouchBonus - adaptiveState.slouchStepDown);
-        adaptiveState.tiltBonus = Math.max(0, adaptiveState.tiltBonus - adaptiveState.tiltStepDown);
         adaptiveState.lastCalmCheck = now;
         syncLabels();
       }
 
       return {
         slouch: baseSlouch + adaptiveState.slouchBonus,
-        tilt: baseTilt + adaptiveState.tiltBonus,
-        slouchBonus: adaptiveState.slouchBonus,
-        tiltBonus: adaptiveState.tiltBonus
+        slouchBonus: adaptiveState.slouchBonus
       };
     }
 
@@ -2416,363 +1685,11 @@
     }
 
     // =========================================================================
-    // 6. SESSION TIMER, NO-CLOCK MODE & HISTORY PERSISTENCE
+    // 6. SETTINGS & UI STATE
     // =========================================================================
-    function formatMMSS(ms) {
-      const totalSec = Math.floor(ms / 1000);
-      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      return `${mins}:${secs}`;
-    }
-
-    function applyNoClockUI() {
-      noClockToggleBtn.classList.toggle('active', noClockMode);
-      noClockCheck.checked = noClockMode;
-      goalSection.classList.toggle('hidden', noClockMode);
-      updateTimerUI();
-    }
-
-    function setNoClockMode(enabled) {
-      noClockMode = Boolean(enabled);
-      applyNoClockUI();
-      saveSettings();
-    }
-
-    noClockToggleBtn.addEventListener('click', () => setNoClockMode(!noClockMode));
-    noClockCheck.addEventListener('change', () => setNoClockMode(noClockCheck.checked));
-
-    function updateTimerUI() {
-      sessionTimerVal.textContent = noClockMode ? '∞' : formatMMSS(sessionElapsedMs);
-      const hasProgress = sessionElapsedMs > 0 || uprightMs > 0 || slouchMs > 0;
-      timerStopBtn.disabled = !sessionRunning && !hasProgress;
-
-      if (sessionRunning) {
-        timerStartPauseBtn.className = 'btn-timer-pause';
-        timerStartPauseBtn.innerHTML = `${ICON_PAUSE} Pause`;
-        if (noClockMode) {
-          timerStateTag.className = 'timer-state-tag continuous';
-          timerStateTag.textContent = 'Continuous';
-        } else {
-          timerStateTag.className = 'timer-state-tag running';
-          timerStateTag.textContent = 'Running';
-        }
-      } else if (hasProgress) {
-        timerStartPauseBtn.className = 'btn-timer-start';
-        timerStartPauseBtn.innerHTML = `${ICON_PLAY} Resume`;
-        timerStateTag.className = 'timer-state-tag paused';
-        timerStateTag.textContent = 'Paused';
-      } else {
-        timerStartPauseBtn.className = 'btn-timer-start';
-        timerStartPauseBtn.innerHTML = `${ICON_PLAY} Start`;
-        timerStateTag.className = 'timer-state-tag';
-        timerStateTag.textContent = noClockMode ? 'No Clock' : 'Stopped';
-      }
-    }
-
-    function isSessionStoppedState() {
-      return !sessionRunning && sessionElapsedMs === 0 && uprightMs === 0 && slouchMs === 0;
-    }
-
-    function startSessionTimer() {
-      if (sessionRunning) return;
-      const wasStopped = isSessionStoppedState();
-      sessionRunning = true;
-      lastTimerIntervalTick = Date.now();
-      lastSensorTick = Date.now();
-      updateTimerUI();
-
-      if (wasStopped && isConnected && !isDemoMode) {
-        configureAccelStreamMode();
-      }
-    }
-
-    function pauseSessionTimer() {
-      if (!sessionRunning) return;
-      const now = Date.now();
-      if (lastTimerIntervalTick) {
-        sessionElapsedMs += now - lastTimerIntervalTick;
-      }
-      sessionRunning = false;
-      lastTimerIntervalTick = null;
-      slouchStartTime = null;
-      lastReminderTime = 0;
-      if (isBuzzing) stopDeviceVibrate();
-      updateTimerUI();
-    }
-
-    function stopAndSaveSessionTimer() {
-      if (sessionRunning && lastTimerIntervalTick) {
-        sessionElapsedMs += Date.now() - lastTimerIntervalTick;
-      }
-      sessionRunning = false;
-      lastTimerIntervalTick = null;
-      slouchStartTime = null;
-      lastReminderTime = 0;
-      if (isBuzzing) stopDeviceVibrate();
-
-      saveCurrentSessionToHistory();
-
-      sessionElapsedMs = 0;
-      lastShoulderReminderElapsedMs = 0;
-      shoulderBannerUntil = 0;
-      uprightMs = 0;
-      slouchMs = 0;
-      alertCount = 0;
-      resetAdaptiveBonus();
-      document.getElementById('scoreVal').textContent = '100%';
-      document.getElementById('uprightTimeVal').textContent = '00:00';
-      document.getElementById('slouchCountVal').textContent = '0';
-      updateGoalUI();
-      updateTimerUI();
-
-      if (isConnected && !isDemoMode) {
-        stopAccelAcquisition();
-        debugBar.textContent = 'Connected (Standby · Accel paused to save battery)';
-      }
-
-      if (isConnected || isDemoMode) {
-        tiltCard.className = 'tilt-sub-box';
-        setVisualTheme('good');
-        angleReadout.textContent = '—';
-        rollValEl.textContent = '—';
-        tiltDirEl.textContent = 'Standby';
-        updatePersonFigure(0, 0);
-        postureHeadline.textContent = 'Session Saved · Standby';
-        postureSub.textContent = 'Connected in low-power standby — tap Start to resume tracking';
-      }
-    }
-
-    setInterval(() => {
-      if (!sessionRunning) return;
-      const now = Date.now();
-      const dt = now - (lastTimerIntervalTick || now);
-      lastTimerIntervalTick = now;
-      sessionElapsedMs += dt;
-      if (!noClockMode) {
-        sessionTimerVal.textContent = formatMMSS(sessionElapsedMs);
-      }
-    }, 250);
-
-    timerStartPauseBtn.addEventListener('click', () => {
-      if (sessionRunning) {
-        pauseSessionTimer();
-      } else {
-        startSessionTimer();
-      }
-    });
-
-    timerStopBtn.addEventListener('click', stopAndSaveSessionTimer);
-
-    function getHistory() {
-      try {
-        const raw = localStorage.getItem(HISTORY_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveCurrentSessionToHistory() {
-      const trackedMs = uprightMs + slouchMs;
-      const totalMs = Math.max(trackedMs, sessionElapsedMs);
-      if (totalMs < 5000) return;
-
-      const score = trackedMs > 0 ? Math.round((uprightMs / trackedMs) * 100) : 100;
-      const uprightSec = trackedMs > 0 ? Math.floor(uprightMs / 1000) : Math.floor(sessionElapsedMs / 1000);
-      const entry = {
-        id: Date.now(),
-        date: new Date().toISOString(),
-        uprightSec: uprightSec,
-        totalSec: Math.floor(totalMs / 1000),
-        score: score,
-        reminders: alertCount
-      };
-
-      try {
-        const list = getHistory();
-        list.unshift(entry);
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 60)));
-      } catch (e) {}
-    }
-
-    function deleteHistoryEntry(id) {
-      try {
-        const list = getHistory().filter(item => item.id !== id);
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-      } catch (e) {}
-      renderHistoryTab();
-    }
-
-    function renderHistoryTab() {
-      const list = getHistory();
-      const trackedMs = uprightMs + slouchMs;
-      const liveUprightSec = (sessionRunning || trackedMs > 0) ? Math.floor(uprightMs / 1000) : 0;
-      const liveTotalSec = (sessionRunning || trackedMs > 0) ? Math.floor(Math.max(trackedMs, sessionElapsedMs) / 1000) : 0;
-      const todayKey = new Date().toISOString().slice(0, 10);
-
-      let totalUprightSec = liveUprightSec;
-      let todayUprightSec = liveUprightSec;
-      let weightedScoreSum = trackedMs > 0 ? (uprightMs / trackedMs) * 100 : 0;
-      let bestScore = trackedMs >= 5000 ? Math.round((uprightMs / trackedMs) * 100) : 0;
-      let totalReminders = liveTotalSec >= 5 ? alertCount : 0;
-      let sessionCount = list.length + (liveTotalSec >= 5 ? 1 : 0);
-
-      const activeDaySet = new Set();
-      if (liveUprightSec >= 10) activeDaySet.add(todayKey);
-
-      list.forEach(item => {
-        const uSec = item.uprightSec || 0;
-        const sc = item.score || 0;
-        totalUprightSec += uSec;
-        weightedScoreSum += sc;
-        if (sc > bestScore) bestScore = sc;
-        totalReminders += item.reminders || 0;
-        const dayStr = (item.date || '').slice(0, 10);
-        if (dayStr) {
-          activeDaySet.add(dayStr);
-          if (dayStr === todayKey) todayUprightSec += uSec;
-        }
-      });
-
-      let streakDays = 0;
-      const checkDate = new Date();
-      if (!activeDaySet.has(todayKey)) {
-        checkDate.setDate(checkDate.getDate() - 1);
-      }
-      while (activeDaySet.has(checkDate.toISOString().slice(0, 10))) {
-        streakDays++;
-        checkDate.setDate(checkDate.getDate() - 1);
-      }
-
-      const totalMins = Math.round(totalUprightSec / 60);
-      const hrs = Math.floor(totalMins / 60);
-      const remMins = totalMins % 60;
-      document.getElementById('allTimeUprightVal').textContent = hrs > 0 ? `${hrs}h ${remMins}m` : `${totalMins}m`;
-      document.getElementById('todayUprightSub').textContent = `${Math.round(todayUprightSec / 60)}m upright today`;
-
-      const avgScore = sessionCount > 0 ? Math.round(weightedScoreSum / sessionCount) : 100;
-      document.getElementById('allTimeAvgScoreVal').textContent = `${avgScore}%`;
-      document.getElementById('bestScoreSub').textContent = sessionCount > 0 ? `Best: ${bestScore}%` : 'Best: --';
-
-      document.getElementById('streakDaysVal').textContent = `${streakDays}d`;
-      document.getElementById('allTimeSessionsSub').textContent = `${sessionCount} session${sessionCount === 1 ? '' : 's'}`;
-
-      const avgRem = sessionCount > 0 ? (totalReminders / sessionCount).toFixed(1) : '0.0';
-      document.getElementById('avgRemindersVal').textContent = avgRem;
-
-      const chartEl = document.getElementById('weeklyChart');
-      chartEl.innerHTML = '';
-      const dayBuckets = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
-        const label = d.toLocaleDateString(undefined, { weekday: 'short' });
-        dayBuckets.push({ key, label, mins: 0, isToday: key === todayKey });
-      }
-
-      list.forEach(item => {
-        const key = (item.date || '').slice(0, 10);
-        const bucket = dayBuckets.find(b => b.key === key);
-        if (bucket) bucket.mins += (item.uprightSec || 0) / 60;
-      });
-
-      if (liveUprightSec > 0) {
-        const todayBucket = dayBuckets.find(b => b.key === todayKey);
-        if (todayBucket) todayBucket.mins += liveUprightSec / 60;
-      }
-
-      const weeklyTotalMins = Math.round(dayBuckets.reduce((acc, b) => acc + b.mins, 0));
-      document.getElementById('weeklyTotalSub').textContent = `${weeklyTotalMins} min upright in last 7 days`;
-
-      const maxMins = Math.max(goalMinutes, ...dayBuckets.map(b => b.mins), 1);
-      dayBuckets.forEach(b => {
-        const rounded = Math.round(b.mins);
-        const heightPct = b.mins > 0 ? Math.max(8, Math.round((b.mins / maxMins) * 100)) : 5;
-        const col = document.createElement('div');
-        col.className = `bar-col${b.isToday ? ' today' : ''}`;
-        col.innerHTML = `
-          <span class="bar-val">${rounded > 0 ? rounded + 'm' : ''}</span>
-          <div class="bar-fill ${rounded === 0 ? 'empty' : ''}" style="height:${heightPct}%"></div>
-          <span class="bar-lbl">${b.isToday ? 'Today' : b.label}</span>
-        `;
-        chartEl.appendChild(col);
-      });
-
-      document.getElementById('sessionLogCountSub').textContent = `${list.length} saved session${list.length === 1 ? '' : 's'}`;
-      const historyListEl = document.getElementById('historyList');
-      if (list.length === 0) {
-        historyListEl.innerHTML = `<div class="empty-state">No saved sessions yet. Tap Stop on the timer or disconnect to save a session here.</div>`;
-        return;
-      }
-
-      historyListEl.innerHTML = '';
-      list.slice(0, 30).forEach(item => {
-        const dt = new Date(item.date);
-        const dateStr = dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) +
-          ' · ' + dt.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-        const uSec = item.uprightSec || 0;
-        const tSec = Math.max(uSec, item.totalSec || uSec);
-        const uStr = `${Math.floor(uSec / 60)}:${String(uSec % 60).padStart(2, '0')}`;
-        const tStr = `${Math.floor(tSec / 60)}:${String(tSec % 60).padStart(2, '0')}`;
-        const score = item.score ?? 100;
-        const badgeClass = score >= 80 ? '' : (score >= 60 ? 'warn' : 'bad');
-
-        const row = document.createElement('div');
-        row.className = 'history-item-card';
-        row.innerHTML = `
-          <div class="history-item-top">
-            <div class="history-date">${dateStr}</div>
-            <div class="history-item-actions">
-              <span class="history-badge ${badgeClass}">${score}%</span>
-              <button class="btn-icon-del" type="button" title="Delete session" aria-label="Delete session">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="mini-ratio-track" title="Upright vs Slouch ratio">
-            <div class="mini-ratio-fill" style="width:${Math.max(0, Math.min(100, score))}%"></div>
-          </div>
-          <div class="history-chips">
-            <span class="h-chip">Upright ${uStr} / ${tStr}</span>
-            <span class="h-chip">${item.reminders} reminder${item.reminders === 1 ? '' : 's'}</span>
-          </div>
-        `;
-        row.querySelector('.btn-icon-del').addEventListener('click', () => deleteHistoryEntry(item.id));
-        historyListEl.appendChild(row);
-      });
-    }
-
-    exportCsvBtn.addEventListener('click', () => {
-      const list = getHistory();
-      if (list.length === 0) return;
-      const rows = [['Date', 'UprightSeconds', 'TotalSeconds', 'PostureScorePct', 'Reminders']];
-      list.forEach(item => {
-        rows.push([item.date, item.uprightSec, item.totalSec, item.score, item.reminders]);
-      });
-      const csv = rows.map(r => r.join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `uprightgo-history-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    clearHistoryBtn.addEventListener('click', () => {
-      try {
-        localStorage.removeItem(HISTORY_KEY);
-      } catch (e) {}
-      renderHistoryTab();
-    });
-
-    // =========================================================================
-    // 7. SETTINGS & UI STATE
-    // =========================================================================
-    function setConnectionUI(connected, isDemo = false, reconnecting = false) {
+    function setConnectionUI(connected, reconnecting = false) {
       isConnected = connected;
-      statusPill.classList.remove('connected', 'demo', 'reconnecting');
+      statusPill.classList.remove('connected', 'reconnecting');
 
       if (reconnecting) {
         statusPill.classList.add('reconnecting');
@@ -2781,13 +1698,12 @@
       }
 
       if (connected) {
-        statusPill.classList.add(isDemo ? 'demo' : 'connected');
-        statusText.textContent = isDemo ? 'Demo Mode' : 'Connected';
+        statusPill.classList.add('connected');
+        statusText.textContent = 'Connected';
         connectToggleBtn.className = 'btn-disconnect';
         connectToggleBtn.innerHTML = ICON_DISCONNECT;
         calibrateBtn.disabled = false;
         testVibBtn.disabled = false;
-        testShoulderBtn.disabled = false;
         stopVibBtn.disabled = false;
         sensorLed.setAttribute('fill', '#34d399');
       } else {
@@ -2799,22 +1715,22 @@
         connectToggleBtn.innerHTML = ICON_CONNECT;
         calibrateBtn.disabled = true;
         testVibBtn.disabled = true;
-        testShoulderBtn.disabled = true;
         stopVibBtn.disabled = true;
         slouchStartTime = null;
         lastReminderTime = 0;
+        reclineHoldStart = null;
+        reclineAnchorPitch = null;
+        snapbackHoldStart = null;
+        slouchConsecutiveCount = 0;
+        isReclinedMode = false;
         isBuzzing = false;
         sensorBadge.classList.remove('sensor-pulsing');
         sensorLed.style.opacity = '1';
         sensorLed.setAttribute('fill', '#94a3b8');
         updateBatteryUI(null);
-        tiltCard.className = 'tilt-sub-box';
         setVisualTheme('good');
         angleReadout.textContent = '0°';
-        rollValEl.textContent = '0°';
-        tiltDirEl.textContent = 'Centered';
-        updatePersonFigure(0, 0);
-        debugBar.textContent = 'Disconnected — awaiting accelerometer stream...';
+        updatePersonFigure(0);
       }
     }
 
@@ -2824,32 +1740,15 @@
       toastTimer = setTimeout(() => savedToast.classList.remove('show'), 1400);
     }
 
-    function updateGoalUI() {
-      goalTargetLabel.textContent = `${goalMinutes} min`;
-      const goalSec = goalMinutes * 60;
-      const uprightSec = Math.floor(uprightMs / 1000);
-      const pct = Math.min(100, Math.round((uprightSec / goalSec) * 100));
-
-      const uMins = String(Math.floor(uprightSec / 60)).padStart(1, '0');
-      const uSecs = String(uprightSec % 60).padStart(2, '0');
-
-      goalProgressFill.style.width = `${pct}%`;
-      goalProgressText.textContent = `${uMins}:${uSecs} / ${goalMinutes}:00 upright`;
-      goalPercentText.textContent = `${pct}%`;
-    }
-
     function syncLabels() {
       const baseSlouch = parseInt(slouchThreshSlider.value, 10);
-      const baseTilt = parseInt(tiltThreshSlider.value, 10);
 
-      if (isAdaptiveActive() && (adaptiveState.slouchBonus > 0 || adaptiveState.tiltBonus > 0)) {
+      if (isAdaptiveActive() && adaptiveState.slouchBonus > 0) {
         document.getElementById('slouchThreshDisplay').textContent = `${baseSlouch + adaptiveState.slouchBonus}° (+${adaptiveState.slouchBonus}° auto)`;
-        document.getElementById('tiltThreshDisplay').textContent = `${baseTilt + adaptiveState.tiltBonus}° (+${adaptiveState.tiltBonus}° auto)`;
-        adaptiveLivePill.textContent = `Adaptive · +${adaptiveState.slouchBonus}° / +${adaptiveState.tiltBonus}° auto`;
+        adaptiveLivePill.textContent = `Adaptive · +${adaptiveState.slouchBonus}° auto`;
         adaptiveLivePill.classList.add('show');
       } else {
         document.getElementById('slouchThreshDisplay').textContent = `${baseSlouch}°`;
-        document.getElementById('tiltThreshDisplay').textContent = `${baseTilt}°`;
         if (isAdaptiveActive()) {
           adaptiveLivePill.textContent = 'Adaptive · Baseline';
           adaptiveLivePill.classList.add('show');
@@ -2863,55 +1762,42 @@
       document.getElementById('durationDisplay').textContent = `${durationSlider.value} ms`;
 
       const aSlouch = parseInt(adaptiveSlouchStepSlider.value, 10) || 5;
-      const aTilt = parseInt(adaptiveTiltStepSlider.value, 10) || 4;
       const aBuzz = parseInt(adaptiveBuzzCountSlider.value, 10) || 3;
       const aWin = parseInt(adaptiveWindowMinsSlider.value, 10) || 2;
       const aCalm = parseInt(adaptiveCalmMinsSlider.value, 10) || 3;
 
       adaptiveState.slouchStepUp = aSlouch;
       adaptiveState.slouchStepDown = aSlouch;
-      adaptiveState.tiltStepUp = aTilt;
-      adaptiveState.tiltStepDown = aTilt;
       adaptiveState.buzzTriggerCount = aBuzz;
       adaptiveState.buzzWindowMs = aWin * 60 * 1000;
       adaptiveState.calmWindowMs = aCalm * 60 * 1000;
 
       document.getElementById('adaptiveSlouchStepDisplay').textContent = `+${aSlouch}°`;
-      document.getElementById('adaptiveTiltStepDisplay').textContent = `+${aTilt}°`;
       document.getElementById('adaptiveBuzzCountDisplay').textContent = `${aBuzz} buzz${aBuzz === 1 ? '' : 'es'}`;
       document.getElementById('adaptiveWindowMinsDisplay').textContent = `${aWin} min`;
       document.getElementById('adaptiveCalmMinsDisplay').textContent = `${aCalm} min`;
       if (adaptiveSummaryText) {
-        adaptiveSummaryText.textContent = `If you trigger ${aBuzz}+ buzz${aBuzz === 1 ? '' : 'es'} within ${aWin} min, slouch widens by +${aSlouch}° and tilt by +${aTilt}° (max +${adaptiveState.maxSlouchBonus}°/+${adaptiveState.maxTiltBonus}°). After ${aCalm} quiet min, it tightens back down.`;
+        adaptiveSummaryText.textContent = `If you trigger ${aBuzz}+ buzz${aBuzz === 1 ? '' : 'es'} within ${aWin} min, slouch widens by +${aSlouch}° (max +${adaptiveState.maxSlouchBonus}°). After ${aCalm} quiet min, it tightens back down.`;
       }
 
       adaptiveInfoBox.classList.toggle('show', isAdaptiveActive());
-      updateGoalUI();
     }
 
     function saveSettings() {
       const settings = {
         slouchThreshold: parseInt(slouchThreshSlider.value, 10),
-        tiltThreshold: parseInt(tiltThreshSlider.value, 10),
         delay: parseInt(delaySlider.value, 10),
         repeatInterval: parseInt(repeatSlider.value, 10),
         duration: parseInt(durationSlider.value, 10),
         pattern: vibPatternSelect.value,
         alertMode: alertModeSelect.value,
-        shoulderInterval: parseInt(shoulderIntervalSelect.value, 10),
-        shoulderPattern: shoulderPatternSelect.value,
         batterySaver: batterySaverCheck.checked,
         pollIntervalMs: parseInt(pollIntervalSelect.value, 10),
-        vibChar: vibCharSelect.value,
-        swapAxes: swapAxesCheck.checked,
-        scanAllBle: scanAllBleCheck.checked,
         stealthMode: stealthModeCheck.checked,
-        noClockMode: noClockMode,
-        goalMinutes: goalMinutes,
         activePreset: activePreset,
+        adaptiveEnabled: adaptiveEnabled,
         customPresets: customPresets,
         adaptiveSlouchStep: parseInt(adaptiveSlouchStepSlider.value, 10),
-        adaptiveTiltStep: parseInt(adaptiveTiltStepSlider.value, 10),
         adaptiveBuzzCount: parseInt(adaptiveBuzzCountSlider.value, 10),
         adaptiveWindowMins: parseInt(adaptiveWindowMinsSlider.value, 10),
         adaptiveCalmMins: parseInt(adaptiveCalmMinsSlider.value, 10)
@@ -2932,36 +1818,27 @@
       } catch (e) {}
 
       slouchThreshSlider.value = data.slouchThreshold;
-      tiltThreshSlider.value = data.tiltThreshold;
       delaySlider.value = data.delay;
       repeatSlider.value = data.repeatInterval || DEFAULTS.repeatInterval;
       durationSlider.value = data.duration;
       vibPatternSelect.value = data.pattern;
       alertModeSelect.value = data.alertMode;
-      shoulderIntervalSelect.value = String(data.shoulderInterval !== undefined ? data.shoulderInterval : DEFAULTS.shoulderInterval);
-      shoulderPatternSelect.value = data.shoulderPattern || DEFAULTS.shoulderPattern;
       batterySaverCheck.checked = data.batterySaver !== undefined ? Boolean(data.batterySaver) : DEFAULTS.batterySaver;
       pollIntervalSelect.value = String(data.pollIntervalMs || DEFAULTS.pollIntervalMs);
-      vibCharSelect.value = data.vibChar;
-      swapAxesCheck.checked = Boolean(data.swapAxes);
-      scanAllBleCheck.checked = Boolean(data.scanAllBle);
       stealthModeCheck.checked = data.stealthMode !== undefined ? Boolean(data.stealthMode) : DEFAULTS.stealthMode;
-      noClockMode = Boolean(data.noClockMode);
-      goalMinutes = data.goalMinutes || DEFAULTS.goalMinutes;
-      activePreset = data.activePreset || DEFAULTS.activePreset;
+      activePreset = (data.activePreset && DEFAULT_PRESETS[data.activePreset]) ? data.activePreset : DEFAULTS.activePreset;
+      adaptiveEnabled = Boolean(data.adaptiveEnabled);
+      adaptiveToggleCheck.checked = adaptiveEnabled;
       customPresets = {
         strict:   { ...DEFAULT_PRESETS.strict,   ...(data.customPresets && data.customPresets.strict) },
         balanced: { ...DEFAULT_PRESETS.balanced, ...(data.customPresets && data.customPresets.balanced) },
-        relaxed:  { ...DEFAULT_PRESETS.relaxed,  ...(data.customPresets && data.customPresets.relaxed) },
-        adaptive: { ...DEFAULT_PRESETS.adaptive, ...(data.customPresets && data.customPresets.adaptive) }
+        relaxed:  { ...DEFAULT_PRESETS.relaxed,  ...(data.customPresets && data.customPresets.relaxed) }
       };
       adaptiveSlouchStepSlider.value = data.adaptiveSlouchStep !== undefined ? data.adaptiveSlouchStep : DEFAULTS.adaptiveSlouchStep;
-      adaptiveTiltStepSlider.value = data.adaptiveTiltStep !== undefined ? data.adaptiveTiltStep : DEFAULTS.adaptiveTiltStep;
       adaptiveBuzzCountSlider.value = data.adaptiveBuzzCount !== undefined ? data.adaptiveBuzzCount : DEFAULTS.adaptiveBuzzCount;
       adaptiveWindowMinsSlider.value = data.adaptiveWindowMins !== undefined ? data.adaptiveWindowMins : DEFAULTS.adaptiveWindowMins;
       adaptiveCalmMinsSlider.value = data.adaptiveCalmMins !== undefined ? data.adaptiveCalmMins : DEFAULTS.adaptiveCalmMins;
       updatePresetChipsUI();
-      applyNoClockUI();
       syncLabels();
     }
 
@@ -2972,26 +1849,19 @@
         const p = customPresets[key];
         const subEl = btn.querySelector('.preset-chip-sub');
         if (p && subEl) {
-          subEl.textContent = `${p.slouch}° / ${p.tilt}° · ${p.delay}s`;
+          subEl.textContent = `${p.slouch}° · ${p.delay}s`;
         }
       });
     }
 
-    goalMinusBtn.addEventListener('click', () => {
-      goalMinutes = Math.max(5, goalMinutes - 5);
-      updateGoalUI();
-      saveSettings();
-    });
-
-    goalPlusBtn.addEventListener('click', () => {
-      goalMinutes = Math.min(120, goalMinutes + 5);
-      updateGoalUI();
+    adaptiveToggleCheck.addEventListener('change', () => {
+      adaptiveEnabled = adaptiveToggleCheck.checked;
+      resetAdaptiveBonus();
       saveSettings();
     });
 
     [
       adaptiveSlouchStepSlider,
-      adaptiveTiltStepSlider,
       adaptiveBuzzCountSlider,
       adaptiveWindowMinsSlider,
       adaptiveCalmMinsSlider
@@ -3002,12 +1872,11 @@
       });
     });
 
-    [slouchThreshSlider, tiltThreshSlider, delaySlider, repeatSlider, durationSlider].forEach(el => {
+    [slouchThreshSlider, delaySlider, repeatSlider, durationSlider].forEach(el => {
       el.addEventListener('input', () => {
         if (el !== durationSlider && activePreset && customPresets[activePreset]) {
           customPresets[activePreset] = {
             slouch: parseInt(slouchThreshSlider.value, 10),
-            tilt: parseInt(tiltThreshSlider.value, 10),
             delay: parseInt(delaySlider.value, 10),
             repeat: parseInt(repeatSlider.value, 10)
           };
@@ -3030,18 +1899,15 @@
           }
           return true;
         })
-        .catch((err) => {
-          debugBar.textContent = `Config write failed (${char.uuid.slice(4, 8)}): ${err.message}`;
-          return false;
-        });
+        .catch(() => false);
       return gattQueue;
     }
 
     async function applyStealthMode(enabled) {
-      if (isConnected || isDemoMode) {
+      if (isConnected) {
         sensorLed.style.opacity = enabled ? '0.15' : '1';
       }
-      if (!isConnected || isDemoMode) return;
+      if (!isConnected) return;
 
       const c1 = ledCharMap.get('aac1');
       const c2 = ledCharMap.get('aac2');
@@ -3077,7 +1943,7 @@
       applyStealthMode(stealthModeCheck.checked);
     });
 
-    [vibPatternSelect, alertModeSelect, shoulderIntervalSelect, shoulderPatternSelect, vibCharSelect, swapAxesCheck, scanAllBleCheck].forEach(el => {
+    [vibPatternSelect, alertModeSelect].forEach(el => {
       el.addEventListener('change', saveSettings);
     });
 
@@ -3087,28 +1953,19 @@
         await applyStealthMode(true);
       }
       saveSettings();
-      if (isConnected && !isDemoMode) {
+      if (isConnected) {
         await configureAccelStreamMode();
       }
     });
 
     pollIntervalSelect.addEventListener('change', async () => {
       saveSettings();
-      if (isConnected && !isDemoMode && batterySaverCheck.checked) {
+      if (isConnected && batterySaverCheck.checked) {
         await configureAccelStreamMode();
       }
     });
 
-    resetSettingsBtn.addEventListener('click', () => {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
-      resetAdaptiveBonus();
-      loadSettings();
-      showSavedToast();
-    });
-
-    // Persistent Customizable Posture Sensitivity Presets (4 Modes)
+    // Persistent Customizable Posture Sensitivity Presets (3 Modes)
     document.querySelectorAll('.preset-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.preset;
@@ -3116,7 +1973,6 @@
         if (!p) return;
         activePreset = key;
         slouchThreshSlider.value = p.slouch;
-        tiltThreshSlider.value = p.tilt;
         delaySlider.value = p.delay;
         repeatSlider.value = p.repeat;
         resetAdaptiveBonus();
@@ -3127,7 +1983,7 @@
     });
 
     // =========================================================================
-    // 8. POSTURE MATH, ARTICULATED SVG & NON-BLOCKING HAPTICS
+    // 7. POSTURE MATH (Slouch Calculation Unchanged), SVG & HAPTICS
     // =========================================================================
     function buildBodyBasis(u0) {
       const refZ = Math.abs(u0.z) < 0.9 ? { x: 0, y: 0, z: 1 } : { x: 1, y: 0, z: 0 };
@@ -3152,17 +2008,20 @@
     calibrateBtn.addEventListener('click', () => {
       if (latestVec) {
         baselineBasis = buildBodyBasis(latestVec);
+        originalUprightBasis = baselineBasis;
       }
-      if (isDemoMode) {
-        demoPhase = 0;
-      }
+      isReclinedMode = false;
+      reclineHoldStart = null;
+      reclineAnchorPitch = null;
+      snapbackHoldStart = null;
+      slouchConsecutiveCount = 0;
       slouchStartTime = null;
       lastReminderTime = 0;
       resetAdaptiveBonus();
       stopDeviceVibrate();
       playBeep(660, 0.08);
       postureHeadline.textContent = 'Upright Position Set!';
-      postureSub.textContent = 'Tracking forward slouch & sideways tilt from your new baseline';
+      postureSub.textContent = 'Tracking forward slouch from your new baseline';
     });
 
     function playBeep(freq = 440, duration = 0.2) {
@@ -3210,8 +2069,7 @@
     }
 
     async function runCustomPulseSequence(steps) {
-      const selected = vibCharSelect.value;
-      const char = writeMap.get(selected);
+      const char = writeMap.get(DEFAULT_VIB_CHAR);
 
       const runId = ++patternAbortId;
       isBuzzing = true;
@@ -3248,58 +2106,17 @@
       await runCustomPulseSequence(steps);
     }
 
-    async function triggerShoulderReminderAlert(isManualTest = false) {
-      const mode = alertModeSelect.value;
-      const pat = shoulderPatternSelect.value;
-
-      if (!isManualTest) {
-        shoulderBannerUntil = Date.now() + 5000;
-        postureHeadline.textContent = 'Shoulder Reset Reminder';
-        postureSub.textContent = 'Roll your shoulders back & down, and lengthen your neck';
-      }
-
-      if (isManualTest || mode === 'both' || mode === 'sound') {
-        playBeep(587.33, 0.12);
-        setTimeout(() => playBeep(880, 0.18), 140);
-      }
-
-      if (isManualTest || mode === 'both' || mode === 'device') {
-        let steps;
-        if (pat === 'morse') {
-          steps = [
-            { onMs: 360, offMs: 130 },
-            { onMs: 120, offMs: 130 },
-            { onMs: 360, offMs: 0 }
-          ];
-        } else if (pat === 'wave') {
-          steps = [
-            { onMs: 220, offMs: 120 },
-            { onMs: 420, offMs: 0 }
-          ];
-        } else {
-          steps = [
-            { onMs: 115, offMs: 105 },
-            { onMs: 115, offMs: 105 },
-            { onMs: 115, offMs: 0 }
-          ];
-        }
-        await runCustomPulseSequence(steps);
-      }
-    }
-
     function stopDeviceVibrate() {
       patternAbortId++;
       isBuzzing = false;
       sensorBadge.classList.remove('sensor-pulsing');
-      const selected = vibCharSelect.value;
-      const char = writeMap.get(selected);
+      const char = writeMap.get(DEFAULT_VIB_CHAR);
       if (char) {
         enqueueGattWrite(char, [0x00]);
       }
     }
 
     testVibBtn.addEventListener('click', triggerDeviceVibrate);
-    testShoulderBtn.addEventListener('click', () => triggerShoulderReminderAlert(true));
     stopVibBtn.addEventListener('click', stopDeviceVibrate);
 
     function setVisualTheme(state) {
@@ -3347,13 +2164,12 @@
       armPath.setAttribute('stroke', mainColor);
       neckLine.setAttribute('stroke', mainColor);
       vertebraDots.forEach(dot => dot.setAttribute('stroke', mainColor));
-      if (isConnected || isDemoMode) {
+      if (isConnected) {
         sensorLed.setAttribute('fill', state === 'good' ? '#34d399' : mainColor);
       }
     }
 
     function updatePersonFigure(signedPitch) {
-      // Main figure reflects ONLY forward/back slouch (sideways tilt excluded)
       const clampedTorso = Math.max(-42, Math.min(48, signedPitch));
       const headDroop = clampedTorso > 0 ? clampedTorso * 0.32 : clampedTorso * 0.15;
 
@@ -3373,72 +2189,88 @@
       latestVec = v;
       if (!baselineBasis) {
         baselineBasis = buildBodyBasis(v);
+        originalUprightBasis = baselineBasis;
+        isReclinedMode = false;
       }
 
-      const { u, f, r } = baselineBasis;
+      const { u, f } = baselineBasis;
       const dotU = Math.max(-1, Math.min(1, v.x * u.x + v.y * u.y + v.z * u.z));
       const dotF = v.x * f.x + v.y * f.y + v.z * f.z;
-      const dotR = v.x * r.x + v.y * r.y + v.z * r.z;
+      const signedPitch = Math.round(Math.atan2(dotF, dotU) * (180 / Math.PI));
 
-      const totalAngle = Math.round(Math.acos(dotU) * (180 / Math.PI));
-      let signedPitch = Math.round(Math.atan2(dotF, dotU) * (180 / Math.PI));
-      let signedRoll = Math.round(Math.atan2(dotR, dotU) * (180 / Math.PI));
-
-      if (swapAxesCheck.checked) {
-        [signedPitch, signedRoll] = [signedRoll, signedPitch];
+      let pitchFromOriginal = signedPitch;
+      if (originalUprightBasis) {
+        const ou = originalUprightBasis.u;
+        const of = originalUprightBasis.f;
+        const oDotU = Math.max(-1, Math.min(1, v.x * ou.x + v.y * ou.y + v.z * ou.z));
+        const oDotF = v.x * of.x + v.y * of.y + v.z * of.z;
+        pitchFromOriginal = Math.round(Math.atan2(oDotF, oDotU) * (180 / Math.PI));
       }
 
-      debugBar.textContent = `X:${ax} Y:${ay} Z:${az} | Total:${totalAngle}° | Pitch:${signedPitch}° | Roll:${signedRoll}°`;
-      updatePostureState(totalAngle, signedPitch, signedRoll);
+      updatePostureState(signedPitch, pitchFromOriginal, v);
     }
 
-    function updatePostureState(totalAngle, signedPitch, signedRoll) {
+    function updatePostureState(signedPitch, pitchFromOriginal, currentVec) {
       const now = Date.now();
-      const dt = now - lastSensorTick;
-      lastSensorTick = now;
-
       const eff = getEffectiveThresholds();
       const slouchThresh = eff.slouch;
-      const tiltThresh = eff.tilt;
       const delayMs = parseInt(delaySlider.value, 10) * 1000;
       const repeatMs = parseInt(repeatSlider.value, 10) * 1000;
       const mode = alertModeSelect.value;
 
-      const absPitch = Math.abs(signedPitch);
-      const absRoll = Math.abs(signedRoll);
-
-      const isSlouching = absPitch > slouchThresh;
-      const isTilting = absRoll > tiltThresh;
-      const isOutOfBounds = isSlouching || isTilting;
-
-      rollValEl.textContent = `${absRoll}°`;
-      tiltDirEl.textContent = absRoll <= 3 ? 'Centered' : (signedRoll > 0 ? 'Right' : 'Left');
-
-      // Main ring displays ONLY forward/back slouch angle (tilt excluded)
-      angleReadout.textContent = `${absPitch}°`;
-      updatePersonFigure(signedPitch);
-
-      if (!sessionRunning) {
-        slouchStartTime = null;
-        lastReminderTime = 0;
-        if (isBuzzing) stopDeviceVibrate();
-
-        if (!isOutOfBounds) {
-          tiltCard.className = 'tilt-sub-box';
-          setVisualTheme('good');
-          postureHeadline.textContent = 'Great Posture (Paused)';
-          postureSub.textContent = 'Tap Start to resume tracking & alerts';
-        } else {
-          tiltCard.className = isTilting ? 'tilt-sub-box warning' : 'tilt-sub-box';
-          setVisualTheme(isSlouching ? 'warn' : 'good');
-          postureHeadline.textContent = 'Out of Alignment (Paused)';
-          postureSub.textContent = 'Tap Start to enable vibration reminders';
+      // 1) Auto-baseline: Backward recline hold timer (< -6° steady within ±3° for 3s)
+      let justUpdatedBaseline = false;
+      if (signedPitch < RECLINE_ANGLE_THRESH) {
+        if (reclineHoldStart === null || Math.abs(signedPitch - reclineAnchorPitch) > RECLINE_STILL_BAND) {
+          reclineHoldStart = now;
+          reclineAnchorPitch = signedPitch;
+        } else if (now - reclineHoldStart >= RECLINE_HOLD_MS && currentVec) {
+          baselineBasis = buildBodyBasis(currentVec);
+          isReclinedMode = true;
+          reclineHoldStart = null;
+          reclineAnchorPitch = null;
+          snapbackHoldStart = null;
+          slouchConsecutiveCount = 0;
+          slouchStartTime = null;
+          lastReminderTime = 0;
+          justUpdatedBaseline = true;
         }
-        return;
+      } else {
+        reclineHoldStart = null;
+        reclineAnchorPitch = null;
       }
 
-      if (!isOutOfBounds) {
-        uprightMs += dt;
+      // 2) Auto-baseline: Snap back to original upright when returning from recline (±8° for 2s)
+      if (!justUpdatedBaseline && isReclinedMode && originalUprightBasis && Math.abs(pitchFromOriginal) <= SNAPBACK_ANGLE_BAND) {
+        if (snapbackHoldStart === null) {
+          snapbackHoldStart = now;
+        } else if (now - snapbackHoldStart >= SNAPBACK_HOLD_MS) {
+          baselineBasis = originalUprightBasis;
+          isReclinedMode = false;
+          snapbackHoldStart = null;
+          slouchConsecutiveCount = 0;
+          slouchStartTime = null;
+          lastReminderTime = 0;
+          justUpdatedBaseline = true;
+        }
+      } else {
+        snapbackHoldStart = null;
+      }
+
+      // 3) Forward-only slouch detection with 2-sample debounce
+      const isOverForwardLimit = signedPitch > slouchThresh;
+      if (isOverForwardLimit && !justUpdatedBaseline && snapbackHoldStart === null) {
+        slouchConsecutiveCount++;
+      } else {
+        slouchConsecutiveCount = 0;
+      }
+      const isSlouching = slouchConsecutiveCount >= SLOUCH_DEBOUNCE_SAMPLES;
+
+      const displayAngle = justUpdatedBaseline ? 0 : Math.max(0, signedPitch);
+      angleReadout.textContent = `${displayAngle}°`;
+      updatePersonFigure(justUpdatedBaseline ? 0 : signedPitch);
+
+      if (!isSlouching) {
         slouchStartTime = null;
         lastReminderTime = 0;
 
@@ -3446,37 +2278,34 @@
           stopDeviceVibrate();
         }
 
-        tiltCard.className = 'tilt-sub-box';
         setVisualTheme('good');
-        if (now < shoulderBannerUntil) {
-          postureHeadline.textContent = 'Shoulder Reset Reminder';
-          postureSub.textContent = 'Roll your shoulders back & down, and open your chest';
+        if (justUpdatedBaseline) {
+          postureHeadline.textContent = isReclinedMode ? 'Recline Baseline Set' : 'Upright Restored';
+          postureSub.textContent = isReclinedMode
+            ? 'Auto-adjusted to your chair angle'
+            : 'Snapped back to your upright 0° baseline';
+        } else if (snapbackHoldStart !== null) {
+          const snapLeft = Math.max(1, Math.ceil((SNAPBACK_HOLD_MS - (now - snapbackHoldStart)) / 1000));
+          postureHeadline.textContent = 'Returning Upright...';
+          postureSub.textContent = `Snapping back to 0° in ${snapLeft}s`;
+        } else if (reclineHoldStart !== null) {
+          const recLeft = Math.max(1, Math.ceil((RECLINE_HOLD_MS - (now - reclineHoldStart)) / 1000));
+          postureHeadline.textContent = 'Reclining Detected';
+          postureSub.textContent = `Updating baseline in ${recLeft}s if you stay steady`;
+        } else if (isReclinedMode) {
+          postureHeadline.textContent = 'Great Posture (Reclined)';
+          postureSub.textContent = 'Tracking forward slouch from chair angle';
         } else {
           postureHeadline.textContent = 'Great Posture';
-          postureSub.textContent = 'Aligned front-to-back and side-to-side';
+          postureSub.textContent = 'Aligned front-to-back';
         }
       } else {
-        slouchMs += dt;
         if (!slouchStartTime) slouchStartTime = now;
         const elapsedSlouch = now - slouchStartTime;
         const isPastGrace = elapsedSlouch >= delayMs;
 
-        tiltCard.className = isTilting ? (isPastGrace ? 'tilt-sub-box alerting' : 'tilt-sub-box warning') : 'tilt-sub-box';
-
-        let reasonText = 'Leaning Out of Alignment';
-        let fixText = 'Center your shoulders and lengthen your spine';
-        if (isSlouching && isTilting) {
-          reasonText = 'Slouching & Tilting Sideways';
-          fixText = 'Sit tall and level your shoulders';
-        } else if (isSlouching) {
-          reasonText = signedPitch > 0 ? 'Slouching Forward' : 'Leaning Too Far Back';
-          fixText = signedPitch > 0
-            ? 'Lift your chest and roll your shoulders back & down'
-            : 'Center your torso over your hips';
-        } else if (isTilting) {
-          reasonText = 'Tilting Sideways';
-          fixText = 'Level your shoulders evenly over your hips';
-        }
+        const reasonText = 'Slouching Forward';
+        const fixText = 'Lift your chest and roll your shoulders back & down';
 
         if (!isPastGrace) {
           const remaining = Math.ceil((delayMs - elapsedSlouch) / 1000);
@@ -3494,7 +2323,7 @@
           if (dueForFirstAlert || dueForRepeatAlert) {
             lastReminderTime = now;
             alertCount++;
-            document.getElementById('slouchCountVal').textContent = alertCount;
+            slouchCountVal.textContent = alertCount;
 
             recordBuzzForAdaptive();
 
@@ -3503,92 +2332,10 @@
           }
         }
       }
-
-      // Periodic shoulder-roll reminder based on active session elapsed time
-      const shoulderMins = parseInt(shoulderIntervalSelect.value, 10) || 0;
-      if (shoulderMins > 0 && sessionRunning) {
-        const intervalMs = shoulderMins * 60 * 1000;
-        if (sessionElapsedMs - lastShoulderReminderElapsedMs >= intervalMs) {
-          lastShoulderReminderElapsedMs = sessionElapsedMs;
-          if (!isBuzzing) {
-            triggerShoulderReminderAlert(false);
-          }
-        }
-      }
-
-      const totalMs = uprightMs + slouchMs;
-      const score = totalMs > 0 ? Math.round((uprightMs / totalMs) * 100) : 100;
-      document.getElementById('scoreVal').textContent = `${score}%`;
-
-      document.getElementById('uprightTimeVal').textContent = formatMMSS(uprightMs);
-      updateGoalUI();
-      updateTimerUI();
     }
 
     // =========================================================================
-    // 9. DEMO SIMULATION MODE
-    // =========================================================================
-    function startDemoSimulation() {
-      if (isConnected && !isDemoMode) {
-        disconnectSensor();
-      }
-      isDemoMode = true;
-      demoPhase = 0;
-      demoBatteryLevel = 88;
-      sessionElapsedMs = 0;
-      uprightMs = 0;
-      slouchMs = 0;
-      alertCount = 0;
-      resetAdaptiveBonus();
-      document.getElementById('slouchCountVal').textContent = '0';
-      document.getElementById('uprightTimeVal').textContent = '00:00';
-      document.getElementById('scoreVal').textContent = '100%';
-
-      setConnectionUI(true, true);
-      updateBatteryUI(demoBatteryLevel);
-      startSessionTimer();
-      postureHeadline.textContent = 'Demo Simulation Active';
-      postureSub.textContent = 'Simulating live posture angles, reminders & battery';
-
-      clearInterval(demoIntervalId);
-      demoIntervalId = setInterval(() => {
-        if (!isDemoMode || isSessionStoppedState()) return;
-        demoPhase += 0.08;
-        const rawWave = Math.sin(demoPhase) * 14 + Math.max(0, Math.sin(demoPhase * 0.45)) * 14;
-        const signedPitch = Math.round(rawWave);
-        const signedRoll = Math.round(Math.sin(demoPhase * 0.6) * 6);
-        const totalAngle = Math.round(Math.sqrt(signedPitch * signedPitch + signedRoll * signedRoll));
-
-        if (Math.random() < 0.015 && demoBatteryLevel > 15) {
-          demoBatteryLevel -= 1;
-          updateBatteryUI(demoBatteryLevel);
-        }
-
-        debugBar.textContent = `[DEMO] Total:${totalAngle}° | Pitch:${signedPitch}° | Roll:${signedRoll}° | Bat:${demoBatteryLevel}%`;
-        updatePostureState(totalAngle, signedPitch, signedRoll);
-      }, 200);
-    }
-
-    function stopDemoSimulation() {
-      isDemoMode = false;
-      clearInterval(demoIntervalId);
-      demoIntervalId = null;
-      stopAndSaveSessionTimer();
-      setConnectionUI(false, false);
-      postureHeadline.textContent = 'Demo Stopped';
-      postureSub.textContent = 'Tap Connect Sensor to pair your UprightGO';
-    }
-
-    demoModeCheck.addEventListener('change', () => {
-      if (demoModeCheck.checked) {
-        startDemoSimulation();
-      } else {
-        stopDemoSimulation();
-      }
-    });
-
-    // =========================================================================
-    // 10. WEB BLUETOOTH CONNECTION, AUTO-RECONNECT & BATTERY SUBSCRIPTION
+    // 8. WEB BLUETOOTH CONNECTION, AUTO-RECONNECT & BATTERY SUBSCRIPTION
     // =========================================================================
     function onAccelNotifyChanged(e) {
       handleSensorData(e.target.value);
@@ -3607,10 +2354,6 @@
     async function configureAccelStreamMode() {
       if (!accelCharRef) return;
       stopAccelAcquisition();
-      if (isSessionStoppedState()) {
-        debugBar.textContent = 'Connected (Standby · Accel paused to save battery)';
-        return;
-      }
 
       const useSaver = batterySaverCheck.checked;
       const pollMs = Math.max(200, parseInt(pollIntervalSelect.value, 10) || 500);
@@ -3744,14 +2487,13 @@
 
     async function attemptSilentReconnect(device, attempt = 1) {
       if (manualDisconnectRequested || !device || attempt > 3) {
-        stopAndSaveSessionTimer();
         setConnectionUI(false);
         postureHeadline.textContent = 'Sensor Disconnected';
-        postureSub.textContent = 'Session saved · Tap Connect Sensor to start again';
+        postureSub.textContent = 'Tap Connect Sensor to start again';
         return;
       }
 
-      setConnectionUI(false, false, true);
+      setConnectionUI(false, true);
       postureHeadline.textContent = `Reconnecting (${attempt}/3)...`;
       postureSub.textContent = 'Restoring connection to UprightGO';
 
@@ -3769,11 +2511,6 @@
     }
 
     async function connectSensor() {
-      if (isDemoMode) {
-        demoModeCheck.checked = false;
-        stopDemoSimulation();
-      }
-
       clearTimeout(reconnectTimer);
       manualDisconnectRequested = false;
 
@@ -3806,18 +2543,13 @@
           'battery_service'
         ];
 
-        const requestOptions = scanAllBleCheck.checked
-          ? {
-              acceptAllDevices: true,
-              optionalServices
-            }
-          : {
-              filters: [
-                { namePrefix: 'Upright' },
-                { namePrefix: 'UPRIGHT' }
-              ],
-              optionalServices
-            };
+        const requestOptions = {
+          filters: [
+            { namePrefix: 'Upright' },
+            { namePrefix: 'UPRIGHT' }
+          ],
+          optionalServices
+        };
 
         const device = await navigator.bluetooth.requestDevice(requestOptions);
         activeDevice = device;
@@ -3833,10 +2565,9 @@
           if (!manualDisconnectRequested) {
             attemptSilentReconnect(device, 1);
           } else {
-            stopAndSaveSessionTimer();
             setConnectionUI(false);
             postureHeadline.textContent = 'Sensor Disconnected';
-            postureSub.textContent = 'Session saved · Tap Connect Sensor to start again';
+            postureSub.textContent = 'Tap Connect Sensor to start again';
           }
         });
 
@@ -3848,23 +2579,18 @@
         postureHeadline.textContent = 'Starting sensor stream...';
         postureSub.textContent = 'Subscribing to accelerometer, battery & haptics...';
 
-        sessionElapsedMs = 0;
-        uprightMs = 0;
-        slouchMs = 0;
-        alertCount = 0;
         resetAdaptiveBonus();
-        sessionRunning = true;
-        lastTimerIntervalTick = Date.now();
-        lastSensorTick = Date.now();
-        document.getElementById('slouchCountVal').textContent = '0';
-        document.getElementById('uprightTimeVal').textContent = '00:00';
-        document.getElementById('scoreVal').textContent = '100%';
         baselineBasis = null;
+        originalUprightBasis = null;
+        isReclinedMode = false;
+        reclineHoldStart = null;
+        reclineAnchorPitch = null;
+        snapbackHoldStart = null;
+        slouchConsecutiveCount = 0;
 
         await subscribeToGattServices(server);
 
         setConnectionUI(true);
-        updateTimerUI();
         await new Promise(r => setTimeout(r, 350));
         await applyStealthMode(stealthModeCheck.checked);
         postureHeadline.textContent = 'Connected & Calibrated';
@@ -3874,7 +2600,7 @@
         setVisualTheme('warn');
         if (err.name === 'NotFoundError') {
           postureHeadline.textContent = 'No Sensor Selected';
-          postureSub.textContent = 'Ensure UprightGO is powered on, or enable "Scan All BLE Devices" in Controls.';
+          postureSub.textContent = 'Ensure UprightGO is powered on and nearby.';
         } else if (err.name === 'SecurityError') {
           postureHeadline.textContent = 'Bluetooth Blocked by Sandbox';
           postureSub.textContent = 'Open this HTML file directly in Google Chrome or Microsoft Edge.';
@@ -3889,12 +2615,6 @@
       manualDisconnectRequested = true;
       clearTimeout(reconnectTimer);
 
-      if (isDemoMode) {
-        demoModeCheck.checked = false;
-        stopDemoSimulation();
-        return;
-      }
-
       stopDeviceVibrate();
       stopAccelAcquisition();
       clearInterval(batteryPollTimer);
@@ -3908,16 +2628,15 @@
       if (activeDevice && activeDevice.gatt && activeDevice.gatt.connected) {
         activeDevice.gatt.disconnect();
       } else {
-        stopAndSaveSessionTimer();
         writeMap.clear();
         setConnectionUI(false);
         postureHeadline.textContent = 'Sensor Disconnected';
-        postureSub.textContent = 'Session saved · Tap Connect Sensor to start again';
+        postureSub.textContent = 'Tap Connect Sensor to start again';
       }
     }
 
     connectToggleBtn.addEventListener('click', () => {
-      if (isConnected || isDemoMode) {
+      if (isConnected) {
         disconnectSensor();
       } else {
         connectSensor();
@@ -3925,7 +2644,7 @@
     });
 
     statusPill.addEventListener('click', () => {
-      if (isConnected || isDemoMode) {
+      if (isConnected) {
         disconnectSensor();
       } else {
         connectSensor();
@@ -3933,21 +2652,13 @@
     });
 
     heroTapZone.addEventListener('click', () => {
-      if (!isConnected && !isDemoMode) {
+      if (!isConnected) {
         connectSensor();
-      }
-    });
-
-    window.addEventListener('beforeunload', () => {
-      if (sessionRunning || uprightMs > 0 || slouchMs > 0) {
-        saveCurrentSessionToHistory();
       }
     });
 
     initPWA();
     loadSettings();
-    updateTimerUI();
-    renderHistoryTab();
   </script>
 </body>
 </html>
