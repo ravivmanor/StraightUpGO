@@ -222,6 +222,26 @@
     .status-pill.reconnecting .status-dot {
       background: var(--warn);
     }
+    .status-pill.paused {
+      background: var(--accent-bg);
+      color: var(--accent-deep);
+      border-color: var(--accent-border);
+    }
+    .status-pill.paused .status-dot {
+      background: var(--accent);
+    }
+
+    .btn-pause {
+      background: var(--warn-bg);
+      color: var(--warn-deep);
+      border: 1px solid var(--warn-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-resume {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -3px rgba(14, 165, 233, 0.35);
+    }
 
     /* Tab Panels */
     .tab-panel {
@@ -266,6 +286,9 @@
       grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
       flex-shrink: 0;
+    }
+    .btn-row button {
+      padding: 0.78rem 0.9rem;
     }
     button {
       font-family: inherit;
@@ -871,17 +894,6 @@
 
     <!-- TAB 1: TRAINING (Strictly fits within 100dvh without vertical scroll) -->
     <main id="tabTraining" class="tab-panel active">
-      <div class="btn-row">
-        <button id="connectToggleBtn" class="btn-primary" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-          Connect Sensor
-        </button>
-        <button id="calibrateBtn" class="btn-calibrate" type="button" disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
-          Set Upright (0°)
-        </button>
-      </div>
-
       <div class="card hero-card">
         <div id="heroTapZone" class="hero-wrap" title="Tap to connect when sensor is disconnected">
           <div id="gaugeHalo" class="gauge-halo">
@@ -952,6 +964,18 @@
           <span class="reminders-label">Reminders</span>
         </div>
         <button id="resetRemindersBtn" class="btn-soft" type="button">Reset</button>
+      </div>
+
+      <!-- Primary Action Buttons at Bottom for One-Handed Use -->
+      <div class="btn-row">
+        <button id="primaryActionBtn" class="btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+          Connect Sensor
+        </button>
+        <button id="calibrateBtn" class="btn-calibrate" type="button" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+          Set Upright (0°)
+        </button>
       </div>
     </main>
 
@@ -1146,6 +1170,17 @@
           <div class="control-list">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
               <div class="setting-info">
+                <span class="setting-name">Walking Mode (12 Hz + Damping)</span>
+                <span id="walkingModeDesc" class="setting-desc">Streams at ~12 Hz with EMA low-pass &amp; step-impact magnitude gating</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="walkingModeCheck">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
                 <span class="setting-name">Connected Battery Saver</span>
                 <span id="batterySaverDesc" class="setting-desc">Poll accel instead of 12Hz stream, disable LEDs & pause unused notify</span>
               </div>
@@ -1305,7 +1340,7 @@
         const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || isLocalhost)) {
           const swCode = `
-            const CACHE_NAME = 'uprightgo-pwa-v13';
+            const CACHE_NAME = 'uprightgo-pwa-v16';
             self.addEventListener('install', (event) => {
               self.skipWaiting();
               event.waitUntil(
@@ -1367,6 +1402,7 @@
       duration: 300,
       pattern: '2',
       alertMode: 'both',
+      walkingMode: false,
       batterySaver: true,
       pollIntervalMs: 500,
       stealthMode: true,
@@ -1412,11 +1448,19 @@
     const SNAPBACK_HOLD_MS = 2000;      // 2s steady hold near upright snaps baseline back
     const SLOUCH_DEBOUNCE_SAMPLES = 2;  // Require 2 consecutive samples over slouch limit
 
+    // Walking Mode Damping Filter State (EMA Low-Pass + Magnitude Gating)
+    let filteredVec = null;
+    let gravityMagEstimate = null;
+    const WALK_EMA_ALPHA = 0.20;        // ~0.4-0.5s smoothing constant at 12 Hz
+    const WALK_IMPACT_ALPHA = 0.04;     // Heavily damped alpha during step impacts
+    const WALK_MAG_GATE_RATIO = 0.12;   // 12% deviation from baseline ~1g magnitude
+
     let reclineHoldStart = null;
     let reclineAnchorPitch = null;
     let snapbackHoldStart = null;
     let slouchConsecutiveCount = 0;
     let isConnected = false;
+    let isPaused = false;
     let manualDisconnectRequested = false;
     let reconnectTimer = null;
 
@@ -1518,7 +1562,7 @@
       }
     }, { passive: true });
 
-    const connectToggleBtn = document.getElementById('connectToggleBtn');
+    const primaryActionBtn = document.getElementById('primaryActionBtn');
     const calibrateBtn = document.getElementById('calibrateBtn');
     const testVibBtn = document.getElementById('testVibBtn');
     const stopVibBtn = document.getElementById('stopVibBtn');
@@ -1570,6 +1614,8 @@
     const durationSlider = document.getElementById('durationSlider');
     const vibPatternSelect = document.getElementById('vibPattern');
     const alertModeSelect = document.getElementById('alertMode');
+    const walkingModeCheck = document.getElementById('walkingModeCheck');
+    const walkingModeDesc = document.getElementById('walkingModeDesc');
     const batterySaverCheck = document.getElementById('batterySaverCheck');
     const batterySaverDesc = document.getElementById('batterySaverDesc');
     const pollIntervalSelect = document.getElementById('pollIntervalSelect');
@@ -1577,7 +1623,8 @@
     const savedToast = document.getElementById('savedToast');
 
     const ICON_CONNECT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg> Connect Sensor`;
-    const ICON_DISCONNECT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Disconnect`;
+    const ICON_PAUSE = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> Pause`;
+    const ICON_START = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg> Start`;
 
     if (installPwaBtn) {
       installPwaBtn.addEventListener('click', async () => {
@@ -1689,7 +1736,7 @@
     // =========================================================================
     function setConnectionUI(connected, reconnecting = false) {
       isConnected = connected;
-      statusPill.classList.remove('connected', 'reconnecting');
+      statusPill.classList.remove('connected', 'reconnecting', 'paused');
 
       if (reconnecting) {
         statusPill.classList.add('reconnecting');
@@ -1698,21 +1745,31 @@
       }
 
       if (connected) {
-        statusPill.classList.add('connected');
-        statusText.textContent = 'Connected';
-        connectToggleBtn.className = 'btn-disconnect';
-        connectToggleBtn.innerHTML = ICON_DISCONNECT;
-        calibrateBtn.disabled = false;
+        if (isPaused) {
+          statusPill.classList.add('paused');
+          statusText.textContent = 'Paused';
+          primaryActionBtn.className = 'btn-resume';
+          primaryActionBtn.innerHTML = ICON_START;
+          calibrateBtn.disabled = true;
+          sensorLed.setAttribute('fill', '#0ea5e9');
+        } else {
+          statusPill.classList.add('connected');
+          statusText.textContent = 'Connected';
+          primaryActionBtn.className = 'btn-pause';
+          primaryActionBtn.innerHTML = ICON_PAUSE;
+          calibrateBtn.disabled = false;
+          sensorLed.setAttribute('fill', '#34d399');
+        }
         testVibBtn.disabled = false;
         stopVibBtn.disabled = false;
-        sensorLed.setAttribute('fill', '#34d399');
       } else {
+        isPaused = false;
         stopAccelAcquisition();
         clearInterval(batteryPollTimer);
         batteryPollTimer = null;
         statusText.textContent = 'Disconnected';
-        connectToggleBtn.className = 'btn-primary';
-        connectToggleBtn.innerHTML = ICON_CONNECT;
+        primaryActionBtn.className = 'btn-primary';
+        primaryActionBtn.innerHTML = ICON_CONNECT;
         calibrateBtn.disabled = true;
         testVibBtn.disabled = true;
         stopVibBtn.disabled = true;
@@ -1791,6 +1848,7 @@
         duration: parseInt(durationSlider.value, 10),
         pattern: vibPatternSelect.value,
         alertMode: alertModeSelect.value,
+        walkingMode: walkingModeCheck.checked,
         batterySaver: batterySaverCheck.checked,
         pollIntervalMs: parseInt(pollIntervalSelect.value, 10),
         stealthMode: stealthModeCheck.checked,
@@ -1823,6 +1881,7 @@
       durationSlider.value = data.duration;
       vibPatternSelect.value = data.pattern;
       alertModeSelect.value = data.alertMode;
+      walkingModeCheck.checked = Boolean(data.walkingMode);
       batterySaverCheck.checked = data.batterySaver !== undefined ? Boolean(data.batterySaver) : DEFAULTS.batterySaver;
       pollIntervalSelect.value = String(data.pollIntervalMs || DEFAULTS.pollIntervalMs);
       stealthModeCheck.checked = data.stealthMode !== undefined ? Boolean(data.stealthMode) : DEFAULTS.stealthMode;
@@ -1947,7 +2006,28 @@
       el.addEventListener('change', saveSettings);
     });
 
+    walkingModeCheck.addEventListener('change', async () => {
+      filteredVec = null;
+      gravityMagEstimate = null;
+      if (walkingModeCheck.checked) {
+        batterySaverCheck.checked = false;
+        walkingModeDesc.textContent = 'Active: ~12 Hz stream with EMA low-pass & step-impact gating';
+      } else {
+        walkingModeDesc.textContent = 'Streams at ~12 Hz with EMA low-pass & step-impact magnitude gating';
+      }
+      saveSettings();
+      if (isConnected) {
+        await configureAccelStreamMode();
+      }
+    });
+
     batterySaverCheck.addEventListener('change', async () => {
+      if (batterySaverCheck.checked && walkingModeCheck.checked) {
+        walkingModeCheck.checked = false;
+        filteredVec = null;
+        gravityMagEstimate = null;
+        walkingModeDesc.textContent = 'Streams at ~12 Hz with EMA low-pass & step-impact magnitude gating';
+      }
       if (batterySaverCheck.checked && !stealthModeCheck.checked) {
         stealthModeCheck.checked = true;
         await applyStealthMode(true);
@@ -2178,13 +2258,44 @@
     }
 
     function handleSensorData(dataView) {
-      if (!isConnected || dataView.byteLength < 6) return;
+      if (!isConnected || isPaused || dataView.byteLength < 6) return;
       const ax = dataView.getInt16(0, true);
       const ay = dataView.getInt16(2, true);
       const az = dataView.getInt16(4, true);
 
       const mag = Math.sqrt(ax * ax + ay * ay + az * az) || 1;
-      const v = { x: ax / mag, y: ay / mag, z: az / mag };
+      const rawV = { x: ax / mag, y: ay / mag, z: az / mag };
+
+      let v = rawV;
+      let isWalkingImpact = false;
+
+      if (walkingModeCheck.checked) {
+        if (gravityMagEstimate === null) {
+          gravityMagEstimate = mag;
+        }
+        const magDeviation = Math.abs(mag - gravityMagEstimate) / (gravityMagEstimate || 1);
+        isWalkingImpact = magDeviation > WALK_MAG_GATE_RATIO;
+
+        // Slowly adapt baseline gravity magnitude when relatively still
+        if (!isWalkingImpact) {
+          gravityMagEstimate = 0.02 * mag + 0.98 * gravityMagEstimate;
+        }
+
+        const alpha = isWalkingImpact ? WALK_IMPACT_ALPHA : WALK_EMA_ALPHA;
+        if (!filteredVec) {
+          filteredVec = { ...rawV };
+        } else {
+          const fx = alpha * rawV.x + (1 - alpha) * filteredVec.x;
+          const fy = alpha * rawV.y + (1 - alpha) * filteredVec.y;
+          const fz = alpha * rawV.z + (1 - alpha) * filteredVec.z;
+          const fMag = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1;
+          filteredVec = { x: fx / fMag, y: fy / fMag, z: fz / fMag };
+        }
+        v = filteredVec;
+      } else {
+        filteredVec = null;
+        gravityMagEstimate = null;
+      }
 
       latestVec = v;
       if (!baselineBasis) {
@@ -2207,16 +2318,23 @@
         pitchFromOriginal = Math.round(Math.atan2(oDotF, oDotU) * (180 / Math.PI));
       }
 
-      updatePostureState(signedPitch, pitchFromOriginal, v);
+      updatePostureState(signedPitch, pitchFromOriginal, v, isWalkingImpact);
     }
 
-    function updatePostureState(signedPitch, pitchFromOriginal, currentVec) {
+    function updatePostureState(signedPitch, pitchFromOriginal, currentVec, isWalkingImpact = false) {
       const now = Date.now();
       const eff = getEffectiveThresholds();
       const slouchThresh = eff.slouch;
       const delayMs = parseInt(delaySlider.value, 10) * 1000;
       const repeatMs = parseInt(repeatSlider.value, 10) * 1000;
       const mode = alertModeSelect.value;
+
+      // 0) Walking Mode impact gate: pause recline/snapback/slouch progression on heel-strike spikes
+      if (isWalkingImpact) {
+        angleReadout.textContent = `${Math.max(0, signedPitch)}°`;
+        updatePersonFigure(signedPitch);
+        return;
+      }
 
       // 1) Auto-baseline: Backward recline hold timer (< -6° steady within ±3° for 3s)
       let justUpdatedBaseline = false;
@@ -2355,7 +2473,12 @@
       if (!accelCharRef) return;
       stopAccelAcquisition();
 
-      const useSaver = batterySaverCheck.checked;
+      if (isPaused) {
+        batterySaverDesc.textContent = 'Paused: No sensor reads (BLE link kept alive only)';
+        return;
+      }
+
+      const useSaver = batterySaverCheck.checked && !walkingModeCheck.checked;
       const pollMs = Math.max(200, parseInt(pollIntervalSelect.value, 10) || 500);
 
       if (useSaver) {
@@ -2579,6 +2702,7 @@
         postureHeadline.textContent = 'Starting sensor stream...';
         postureSub.textContent = 'Subscribing to accelerometer, battery & haptics...';
 
+        isPaused = false;
         resetAdaptiveBonus();
         baselineBasis = null;
         originalUprightBasis = null;
@@ -2635,11 +2759,41 @@
       }
     }
 
-    connectToggleBtn.addEventListener('click', () => {
-      if (isConnected) {
-        disconnectSensor();
+    async function togglePause() {
+      if (!isConnected) return;
+      isPaused = !isPaused;
+      slouchStartTime = null;
+      lastReminderTime = 0;
+      reclineHoldStart = null;
+      reclineAnchorPitch = null;
+      snapbackHoldStart = null;
+      slouchConsecutiveCount = 0;
+
+      if (isPaused) {
+        stopDeviceVibrate();
+        stopAccelAcquisition();
+        setConnectionUI(true);
+        setVisualTheme('good');
+        angleReadout.textContent = '--';
+        updatePersonFigure(0);
+        postureHeadline.textContent = 'Tracking Paused';
+        postureSub.textContent = 'Connected in standby to save battery — tap Start to resume';
+        batterySaverDesc.textContent = 'Paused: No sensor reads (BLE link kept alive only)';
       } else {
+        setConnectionUI(true);
+        postureHeadline.textContent = 'Tracking Resumed';
+        postureSub.textContent = isReclinedMode
+          ? 'Tracking forward slouch from chair angle'
+          : 'Aligned front-to-back';
+        await configureAccelStreamMode();
+      }
+    }
+
+    primaryActionBtn.addEventListener('click', () => {
+      if (!isConnected) {
         connectSensor();
+      } else {
+        togglePause();
       }
     });
 
